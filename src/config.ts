@@ -8,7 +8,7 @@ export const SITE = {
   title: 'The Next Move — Tatiana Rizk · Orientation, méthodes de travail et IA',
   description:
     'Tatiana Rizk accompagne étudiants, professionnels et équipes : orientation et évolution professionnelle, organisation et méthodes de travail, intelligence artificielle et formation.',
-  email: 'Tatianarizk.pro@outlook.com',
+  email: 'tatianarizk.pro@outlook.com',
   // Domaine déclaré dans Plausible pour activer la mesure d'audience (sans cookies). Vide = désactivé.
   plausibleDomain: '',
 };

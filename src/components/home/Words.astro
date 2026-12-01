@@ -1,0 +1,24 @@
+---
+// 2. Bandeau « Move Learn Grow Evolve » (sans points).
+import { HOME } from '../../i18n/home';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const words = ['Move', 'Learn', 'Grow', 'Evolve'];
+---
+<section class="words" aria-label={HOME[Astro.props.lang].words.label}>
+  <div class="wrap inner">
+    {words.map((w) => <span lang="en">{w}</span>)}
+  </div>
+</section>
+
+<style>
+  .words { padding: 0; background: var(--creme-2); border-block: 1px solid var(--line); }
+  .inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 48px; padding-block: 36px; }
+  span { font-family: var(--serif); font-size: 48px; font-style: italic; line-height: 1; color: var(--anthra); }
+  span:nth-child(odd) { color: var(--olive); }
+  @media (max-width: 760px) {
+    .inner { gap: 20px; padding-block: 28px; }
+    span { font-size: 30px; }
+  }
+</style>

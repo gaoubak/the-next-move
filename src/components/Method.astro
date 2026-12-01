@@ -1,0 +1,56 @@
+---
+// La méthode en 4 temps, sur fond olive : frise horizontale reliée par la ligne de trajectoire
+// (verticale sur mobile). Utilisée sur l'accueil (03) et sur la page Accompagnements.
+import { HOME } from '../i18n/home';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang?: Lang; eyebrow?: string; title?: string; intro?: string }
+const t = HOME[Astro.props.lang ?? 'fr'].method;
+const { eyebrow = t.eyebrow, title = t.title, intro = t.intro } = Astro.props;
+---
+<section class="method-section on-dark on-olive" id="methode">
+  <div class="wrap stack">
+    <div class="section-head reveal">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2>{title}</h2>
+      <p>{intro}</p>
+    </div>
+    <ol class="method" data-stagger>
+      {t.steps.map((s) => (
+        <li class="step">
+          <span class="dot" aria-hidden="true"></span>
+          <p class="label">{s.label}</p>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .method-section { background: var(--olive); color: var(--creme); }
+  .method-section .eyebrow { color: var(--creme); }
+  .stack { display: flex; flex-direction: column; gap: 56px; }
+  .section-head { display: flex; flex-direction: column; gap: 20px; max-width: 760px; }
+  .section-head > * { margin: 0; }
+  h2 em { color: var(--creme); }
+  .method { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  .method::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 1px; background: var(--sauge); }
+  .step { position: relative; display: flex; flex-direction: column; gap: 12px; }
+  .step > p { margin: 0; }
+  .dot { width: 23px; height: 23px; border-radius: var(--pill); background: var(--creme); border: 6px solid var(--olive); outline: 1px solid var(--sauge); }
+  .step:last-child .dot { background: var(--taupe); }
+  .label { margin-top: 8px !important; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+  h3 { font-size: 32px; line-height: 1.1; }
+  .step > p:last-child { font-size: 16px; }
+  @media (max-width: 1020px) { .method { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; } .method::before { display: none; } }
+  @media (max-width: 760px) {
+    .stack { gap: 40px; }
+    .method { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-left: 36px; }
+    .method::before { display: block; left: 11px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
+    .dot { position: absolute; left: -36px; top: 0; }
+    .label { margin-top: 0 !important; }
+    h3 { font-size: 28px; }
+  }
+</style>

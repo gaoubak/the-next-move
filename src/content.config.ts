@@ -9,13 +9,16 @@ const offers = defineCollection({
     tag: z.string(),
     title: z.string(),
     short: z.string(),
+    photo: z.string().optional(), // visuel d'ambiance (src/assets/photos/, sans extension)
+    alt: z.string().default(''),
     // Chaque prestation : intitulé, besoin auquel elle répond, bénéfice concret,
-    // et type de demande pré-coché dans le formulaire de contact.
+    // type de demande pré-coché dans le formulaire de contact, et lien facultatif (ex. vers une formation).
     items: z.array(z.object({
       title: z.string(),
       need: z.string(),
       benefit: z.string(),
       request: z.enum(['orientation', 'organisation', 'ia', 'autre']),
+      link: z.object({ href: z.string(), label: z.string() }).optional(),
     })),
   }),
 });

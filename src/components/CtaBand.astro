@@ -1,40 +1,43 @@
 ---
-// Appel à l'action en bas de chaque page : une invitation, un seul bouton vers le formulaire.
+// Appel à l'action en bas des pages (nouvelle DA) : fond sauge, ligne de trajectoire, un seul bouton.
 interface Props {
+  eyebrow?: string;
   title?: string;
   text?: string;
   href?: string;
 }
 const {
+  eyebrow = 'Prochaine étape',
   title = 'Parlons de la suite.',
   text = 'Un premier appel découverte de 15 minutes, gratuit et sans engagement, pour comprendre votre besoin et choisir le bon format.',
   href = '/contact#demande',
 } = Astro.props;
 ---
-<section class="cta on-dark">
+<section class="cta">
+  <svg class="trajectory draw" aria-hidden="true" viewBox="0 0 1440 600" preserveAspectRatio="none">
+    <path d="M 820 620 C 1040 590, 1220 470, 1470 330" stroke="#5F6858" pathLength="1" />
+  </svg>
   <div class="wrap grid reveal">
-    <h2>{title}</h2>
+    <div>
+      <p class="eyebrow">{eyebrow}</p>
+      <h2>{title}</h2>
+    </div>
     <div>
       <p>{text}</p>
-      <a class="btn btn-primary" href={href}>Demander un appel découverte</a>
+      <a class="btn btn-dark" href={href}>Demander un appel découverte</a>
     </div>
   </div>
 </section>
 
 <style>
-  .cta { background: var(--olive); color: var(--creme); padding: 140px 0; }
-  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
-  h2 { font-size: var(--t-1); font-weight: 300; letter-spacing: -.03em; line-height: 1.02; }
-  p { font-size: var(--t-3); line-height: 1.45; max-width: 36ch; margin-bottom: 28px; }
-  .btn-primary { background: var(--creme); color: var(--olive); border-color: var(--creme); }
-  .btn-primary:hover { background: var(--paper); border-color: var(--paper); }
+  .cta { background: var(--sauge); color: var(--anthra); overflow: hidden; }
+  .grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
+  .eyebrow { color: var(--anthra); }
+  h2 { font-size: var(--t-1); line-height: 1; }
+  p { font-size: var(--t-3); line-height: 1.5; max-width: 40ch; margin-bottom: 28px; }
   @media (max-width: 1020px) {
-    .cta { padding: 96px 0; }
     .grid { grid-template-columns: minmax(0, 1fr); }
     p { max-width: none; }
   }
-  @media (max-width: 640px) {
-    .cta { padding: 72px 0; }
-    .btn { width: 100%; }
-  }
+  @media (max-width: 760px) { .btn { width: 100%; } }
 </style>

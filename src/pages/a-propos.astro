@@ -22,29 +22,31 @@ const background = [
 <Base title={`À propos — ${SITE.owner} · ${SITE.name}`} description={`Qui est ${SITE.owner} : un parcours entre sciences biomédicales, santé publique, transformation digitale et intelligence artificielle, et ce qui a donné naissance à The Next Move.`}>
   <PageHero
     crumbs={[{ label: 'À propos' }]}
+    eyebrow="Human first. Technology forward."
     title="Bonjour, moi c’est Tatiana."
-    photo="tatiana-rizk-veste-noire"
-    alt={`Portrait de ${SITE.owner}, en veste noire`}
-    pos="45% 25%"
+    photo="tnm-carnet"
+    alt="Carnet ouvert sur une liste du jour et un planning, un stylo posé à côté"
+    pos="50% 50%"
   >
     <div class="intro">
-      <p>Mon parcours a commencé dans les sciences biomédicales, avec un intérêt marqué pour la médecine et la recherche, avant de m’orienter vers la santé publique et le Hospital Management.</p>
+      <p>Mon parcours a commencé dans les sciences biomédicales, avec un intérêt marqué pour la médecine et la recherche, avant de m’orienter vers la santé publique et la gestion hospitalière.</p>
       <p>Aujourd’hui, je suis consultante en transformation digitale et cheffe de projet, principalement dans le secteur hospitalier.</p>
-      <p>Au quotidien, j’analyse des besoins, j’accompagne des projets de transformation et je travaille avec des équipes aux métiers et aux attentes très différents. Mon rôle consiste souvent à faire le lien entre les personnes, les organisations et les solutions technologiques, pour transformer des besoins parfois complexes en projets concrets.</p>
-      <p>En parallèle, je développe mon expertise en intelligence artificielle et j’anime des formations pour aider les professionnels à comprendre ces nouveaux outils et surtout à en tirer une réelle valeur dans leur travail.</p>
-      <p class="drive">Ce qui m’anime depuis toujours, c’est la curiosité, le plaisir d’apprendre et de transmettre, mais aussi l’envie de comprendre les choses en profondeur pour trouver des solutions qui fonctionnent réellement.</p>
     </div>
   </PageHero>
 
   <section class="why">
     <div class="wrap why-grid">
       <div class="side reveal">
+        <p class="eyebrow">01 — Mon histoire</p>
         <h2>Pourquoi j’ai créé The Next Move</h2>
         <figure>
-          <Photo name="tatiana-rizk-plateau" alt={`${SITE.owner} sur un plateau de télévision`} sizes="(max-width: 1020px) 90vw, 420px" />
+          <Photo name="tnm-poste-ia" alt="Bureau lumineux, ordinateur ouvert sur un plan de travail, carnet et notes à côté" sizes="(max-width: 1020px) 90vw, 420px" box={0.8} />
         </figure>
       </div>
       <div class="story reveal">
+        <p>Au quotidien, j’analyse des besoins, j’accompagne des projets de transformation et je travaille avec des équipes aux métiers et aux attentes très différents. Mon rôle consiste souvent à faire le lien entre les personnes, les organisations et les solutions technologiques, pour transformer des besoins parfois complexes en projets concrets.</p>
+        <p>En parallèle, je développe mon expertise en intelligence artificielle et j’anime des formations pour aider les professionnels à comprendre ces nouveaux outils et surtout à en tirer une réelle valeur dans leur travail.</p>
+        <p class="strong">Ce qui m’anime depuis toujours, c’est la curiosité, le plaisir d’apprendre et de transmettre, mais aussi l’envie de comprendre les choses en profondeur pour trouver des solutions qui fonctionnent réellement.</p>
         <p>The Next Move est né d’une envie que je nourris depuis plusieurs années : réunir mes différentes compétences dans un projet qui me ressemble, et les mettre directement au service des autres.</p>
         <p>Mon parcours m’a amenée à travailler à la croisée de plusieurs univers : la science, la gestion, le conseil, la technologie et la formation.</p>
         <p>Et finalement, ce sont toujours les mêmes choses qui me passionnent : comprendre une situation, identifier ce qui peut être amélioré, transmettre les bonnes méthodes et accompagner les personnes dans leur évolution.</p>
@@ -59,8 +61,8 @@ const background = [
   <section class="approach">
     <div class="wrap">
       <div class="approach-head reveal">
-        <h2>Ma façon de travailler</h2>
-        <p>Une approche humaine, analytique et concrète.</p>
+        <p class="eyebrow">02 — Ma façon de travailler</p>
+        <h2>Une approche humaine, analytique et concrète.</h2>
       </div>
       <ul data-stagger>
         {approach.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
@@ -78,26 +80,26 @@ const background = [
 
 <style>
   .intro p { max-width: 54ch; margin-bottom: .8em; }
-  .intro .drive { font-family: var(--serif); font-size: var(--t-3); line-height: 1.4; color: var(--olive); margin: 1.2em 0 0; }
 
-  .why { padding: 160px 0; background: var(--creme-2); }
+
+  .why { background: var(--creme-2); }
   .why-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
   .side { position: sticky; top: calc(var(--header-h) + 32px); }
   .side h2 { margin-bottom: 32px; }
   figure { margin: 0; }
-  figure :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 30% 30%; }
+  figure :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 50%; border-radius: var(--radius) var(--radius) 160px var(--radius); }
   .story p { font-size: var(--t-3); line-height: 1.55; max-width: 52ch; }
   .story .strong { font-family: var(--serif); font-size: clamp(24px, 2.2vw, 30px); line-height: 1.35; color: var(--olive); margin: 1.4em 0; }
 
-  .approach { padding: 140px 0; background: var(--paper); }
+  .approach { background: var(--paper); }
   .approach-head { margin-bottom: 48px; }
   .approach-head h2 { margin-bottom: 8px; }
-  .approach-head p { font-size: var(--t-3); margin: 0; color: var(--olive); }
+
   .approach ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); }
   .approach h3 { font-size: var(--t-2); margin-bottom: 10px; }
   .approach li p { margin: 0; max-width: 34ch; }
 
-  .background { margin-top: 64px; background: var(--creme-2); }
+  .background { margin-top: 64px; background: var(--creme-2); border-radius: var(--radius); }
   .background summary { list-style: none; cursor: pointer; padding: 18px 56px 18px 24px; font-weight: 600; position: relative; min-height: 56px; display: flex; align-items: center; }
   .background summary::-webkit-details-marker { display: none; }
   .sign { position: absolute; right: 24px; top: 50%; width: 16px; height: 16px; margin-top: -8px; }
@@ -110,7 +112,7 @@ const background = [
   dd { margin: 0; }
 
   @media (max-width: 1020px) {
-    .why, .approach { padding: 96px 0; }
+
     .why-grid { grid-template-columns: minmax(0, 1fr); }
     .side { position: static; }
     figure { max-width: 380px; }

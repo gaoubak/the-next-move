@@ -21,7 +21,7 @@ const plates: Record<string, { photo: string; alt: string; pos: string }> = {
 ---
 <section class="trainings-section" id="niveaux">
   <div class="wrap head">
-    <h2 class="reveal">{heading}</h2>
+    <div class="reveal"><p class="eyebrow">01 — Les niveaux</p><h2>{heading}</h2></div>
     <p class="reveal">{intro}</p>
   </div>
   {trainings.map(({ id, data }, i) => {
@@ -44,7 +44,7 @@ const plates: Record<string, { photo: string; alt: string; pos: string }> = {
           <div class="skills" data-stagger>
             <h4>À l’issue, vous serez capable de</h4>
             <ul class="ticks">{data.skills.map((s) => <li>{s}</li>)}</ul>
-            <a class="btn btn-primary" href={contactHref(undefined, 'ia')}>Échanger sur cette formation</a>
+            <a class="btn btn-primary" href={contactHref(undefined, 'ia', id)}>Échanger sur cette formation</a>
           </div>
         </div>
 
@@ -70,19 +70,19 @@ const plates: Record<string, { photo: string; alt: string; pos: string }> = {
 </section>
 
 <style>
-  .trainings-section { padding: 160px 0 0; }
+  .trainings-section { padding: var(--section-y) 0 0; }
   .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: end; margin-bottom: 64px; }
   .head p { max-width: 46ch; margin: 0; }
 
-  .training { padding: 72px 0; background: var(--paper); scroll-margin-top: var(--header-h); }
+  .training { padding: 72px 0; background: var(--paper); scroll-margin-top: var(--header-h); border-top: 1px solid var(--line); }
   .training.tone { background: var(--creme-2); }
   .row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
   .row.no-pic { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
-  .pic { overflow: hidden; }
+  .pic { overflow: hidden; border-radius: var(--radius) var(--radius) 120px var(--radius); }
   .pic :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: var(--pos); }
 
   .lvl { display: flex; gap: 6px; margin-bottom: 20px; }
-  .lvl i { width: 32px; height: 6px; background: var(--creme-2); }
+  .lvl i { width: 32px; height: 6px; border-radius: 3px; background: var(--creme-2); }
   .tone .lvl i { background: var(--creme); }
   .lvl i.on { background: var(--olive); }
   h3 { font-size: var(--t-2); margin-bottom: 10px; }
@@ -92,7 +92,7 @@ const plates: Record<string, { photo: string; alt: string; pos: string }> = {
   .skills .ticks { margin-bottom: 28px; }
 
   /* Programme détaillé, replié par défaut */
-  .program { margin-top: 40px; background: var(--creme); }
+  .program { margin-top: 40px; background: var(--creme); border-radius: var(--radius); }
   .tone .program { background: var(--paper); }
   .program summary { list-style: none; cursor: pointer; padding: 18px 56px 18px 24px; font-weight: 600; position: relative; min-height: 56px; display: flex; align-items: center; }
   .program summary::-webkit-details-marker { display: none; }

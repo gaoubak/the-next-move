@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import OfferBlock from '../components/OfferBlock.astro';
-import Moves from '../components/Moves.astro';
+import Method from '../components/Method.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { SITE } from '../config';
@@ -13,8 +13,9 @@ const offers = (await getCollection('offers')).sort((a, b) => a.data.order - b.d
 <Base title={`Accompagnements — ${SITE.name}`} description="Accompagnements pour les jeunes, les professionnels et les entreprises : orientation, projet professionnel, reconversion, organisation, méthodes de travail et IA.">
   <PageHero
     crumbs={[{ label: 'Accompagnements' }]}
-    title="Avancer avec méthode"
-    lead="Trois publics, une même façon de travailler : partir de votre situation pour construire des étapes concrètes."
+    eyebrow="Human first. Technology forward."
+    title="Avancer avec méthode."
+    lead="Trois publics, une même façon de travailler : partir de votre situation et de vos ambitions pour construire des étapes concrètes."
     photo="tatiana-rizk-seance"
     alt={`${SITE.owner} en séance de travail`}
     pos="40% 30%"
@@ -24,16 +25,15 @@ const offers = (await getCollection('offers')).sort((a, b) => a.data.order - b.d
     </nav>
   </PageHero>
 
-  {offers.map((offer, i) => <OfferBlock offer={offer} tone={i % 2 === 1} />)}
+  {offers.map((offer, i) => <OfferBlock offer={offer} index={i} tone={i % 2 === 0} />)}
 
-  <Moves />
-  <Faq />
+  <Method eyebrow="04 — La méthode" title="Une méthode, quatre mouvements." intro="Chaque accompagnement suit le même fil : partir de votre situation réelle et aboutir à des étapes claires." />
+  <Faq eyebrow="05 — Questions fréquentes" />
   <CtaBand />
 </Base>
 
 <style>
   .jump { display: flex; flex-wrap: wrap; gap: 8px; }
-  .jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: var(--creme-2); font-size: 15px; font-weight: 600; text-decoration: none; transition: background .2s, color .2s; }
-  .jump a:hover { background: var(--anthra); color: var(--creme); }
-  .jump a:active { transform: scale(.98); }
+  .jump a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 18px; border: 1px solid var(--line-strong); border-radius: var(--pill); font-size: 15px; font-weight: 600; text-decoration: none; transition: background-color .2s, color .2s, border-color .2s; }
+  .jump a:hover { background: var(--anthra); border-color: var(--anthra); color: var(--creme); }
 </style>

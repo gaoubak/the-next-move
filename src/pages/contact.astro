@@ -2,29 +2,32 @@
 // Contact & demande d'appel découverte.
 // Le formulaire est traité par Netlify Forms (data-netlify) : chaque demande arrive dans le tableau de bord Netlify,
 // d'où une notification e-mail peut être envoyée à Tatiana (Site configuration > Forms > Form notifications).
-// ?profil=jeunes|professionnels|entreprises et ?demande=orientation|organisation|ia|autre pré-cochent les choix.
+// ?profil=jeunes|professionnels|entreprises et ?demande=orientation|organisation|ia|autre pré-cochent les choix ;
+// ?sujet=ia-essentiels (formation) ou ?sujet=orientation-choix-d-etudes (accompagnement) préremplit le message.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import { SITE, SOCIAL } from '../config';
-import { PROFILES, REQUESTS } from '../lib/contact';
+import { PROFILES, REQUESTS, SUBJECTS } from '../lib/contact';
 
 const formats = ['Visioconférence', 'Téléphone'];
 ---
 <Base title={`Contact — ${SITE.name}`} description="Demander un appel découverte avec Tatiana Rizk : orientation, organisation et méthodes de travail, intelligence artificielle et formation.">
   <PageHero
     crumbs={[{ label: 'Contact' }]}
+    eyebrow="Contact"
     title="Parlons de la suite."
     lead="Quelques mots sur votre situation suffisent. Je vous réponds par e-mail pour convenir ensemble d’un moment d’échange."
     photo="tatiana-rizk"
     alt={`Portrait de ${SITE.owner}`}
     pos="50% 25%"
+    mobilePhoto={false}
   />
 
   <section class="contact-section">
     <div class="wrap grid">
       <div class="slip">
-        <form class="request" id="demande" name="demande" method="POST" action="/merci" data-netlify="true" netlify-honeypot="bot-field">
+        <form class="request" id="demande" name="demande" method="POST" action="/merci" data-netlify="true" netlify-honeypot="bot-field" data-subjects={JSON.stringify(SUBJECTS)}>
           <input type="hidden" name="form-name" value="demande" />
           <p class="hp" aria-hidden="true"><label>Ne pas remplir : <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
 
@@ -109,9 +112,9 @@ const formats = ['Visioconférence', 'Téléphone'];
 </Base>
 
 <style>
-  .contact-section { padding: 120px 0 160px; }
+  .contact-section { padding: 0 0 var(--section-y); }
   .grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
-  .slip { background: var(--paper); padding: clamp(28px, 4vw, 56px); }
+  .slip { background: var(--paper); padding: clamp(28px, 4vw, 56px); border-radius: var(--radius); border-top: 3px solid var(--olive); }
   .request { display: grid; gap: 28px; }
   .request h2, .thanks h2 { margin-bottom: 0; }
   .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -121,13 +124,13 @@ const formats = ['Visioconférence', 'Téléphone'];
   .opts { display: flex; flex-wrap: wrap; gap: 6px; }
   .opts label { cursor: pointer; position: relative; }
   .opts input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-  .opts span { display: inline-flex; align-items: center; min-height: 48px; padding: 0 16px; background: var(--creme-2); font-size: 16px; font-weight: 600; transition: background .2s, color .2s, transform .2s var(--ease); }
+  .opts span { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 20px; border-radius: 24px; background: var(--creme-2); font-size: 16px; font-weight: 600; line-height: 1.3; transition: background .2s, color .2s, transform .2s var(--ease); }
   .opts label:hover span { background: #E2DACC; }
   .opts label:active span { transform: scale(.97); }
   .opts input:checked + span { background: var(--anthra); color: var(--creme); }
   .opts input:focus-visible + span { outline: 2px solid var(--olive); outline-offset: 3px; }
   .field { display: block; }
-  .field input, textarea { width: 100%; font: 16px/1.5 var(--sans); color: var(--anthra); background: var(--creme); border: 1px solid rgba(41, 40, 36, .3); padding: 12px 14px; min-height: 48px; }
+  .field input, textarea { width: 100%; font: 16px/1.5 var(--sans); color: var(--anthra); background: var(--creme); border: 1px solid rgba(41, 40, 36, .3); border-radius: var(--radius); padding: 12px 14px; min-height: 48px; }
   textarea { resize: vertical; }
   .field input:focus, textarea:focus { border-color: var(--olive); outline: 2px solid var(--olive); outline-offset: 0; }
   .note { display: block; margin-top: 6px; font-size: var(--t-5); color: var(--muted); }
@@ -141,7 +144,7 @@ const formats = ['Visioconférence', 'Téléphone'];
   .thanks p { font-size: var(--t-3); line-height: 1.45; max-width: 36ch; margin: 12px 0 24px; }
   .thanks:focus { outline: none; }
 
-  .side { background: var(--creme-2); padding: 32px; }
+  .side { background: var(--creme-2); padding: 32px; border-radius: var(--radius); }
   .side h2 { font-family: var(--sans); font-size: var(--t-4); font-weight: 600; letter-spacing: 0; margin-bottom: 8px; }
   .mail { font-family: var(--serif); font-size: var(--t-3); margin-bottom: 14px; }
   .mail a { color: var(--anthra); word-break: break-all; text-underline-offset: 4px; }
@@ -151,8 +154,8 @@ const formats = ['Visioconférence', 'Téléphone'];
 
   @media (max-width: 1020px) { .grid { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) {
-    .contact-section { padding: 72px 0 96px; }
     .slip { padding: 28px 20px; }
+    .opts span { padding: 12px 18px; }
     .coords { grid-template-columns: minmax(0, 1fr); }
     .coords .field:last-child { max-width: none; }
     .actions .btn { width: 100%; }
@@ -176,6 +179,11 @@ const formats = ['Visioconférence', 'Téléphone'];
     const input = key && form.querySelector<HTMLInputElement>(`input[name="${name}"][data-key="${CSS.escape(key)}"]`);
     if (input) input.checked = true;
   }
+  // Sujet précis (formation ou accompagnement) : préremplit le message, que la personne peut compléter
+  const subjects: Record<string, string> = JSON.parse(form.dataset.subjects || '{}');
+  const subject = subjects[params.get('sujet') ?? ''];
+  const besoin = form.querySelector<HTMLTextAreaElement>('textarea[name="besoin"]')!;
+  if (subject && !besoin.value) besoin.value = `Je souhaite échanger sur ${subject}.\n`;
 
   // Le téléphone devient obligatoire quand l'échange se fait par téléphone
   const syncPhone = () => {

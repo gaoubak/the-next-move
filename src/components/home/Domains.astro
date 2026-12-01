@@ -1,0 +1,55 @@
+---
+// 3. 01 — Trois façons d'avancer : les 3 domaines, avec un exemple concret pour chacun.
+import { HOME } from '../../i18n/home';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const t = HOME[Astro.props.lang].domains;
+---
+<section class="domains" id="domaines">
+  <div class="wrap split">
+    <div class="intro reveal">
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2>{t.title}</h2>
+      <p class="text">{t.intro}</p>
+    </div>
+    <div data-stagger>
+      {t.items.map((d, i) => (
+        <article class="domain">
+          <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div class="body">
+            <h3>{d.title}</h3>
+            <p>{d.text}</p>
+            <p class="example">{d.example}</p>
+          </div>
+          <a class="arrow" href={d.href} aria-label={d.link}>→</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 96px; }
+  .intro { display: flex; flex-direction: column; gap: 24px; }
+  .intro > * { margin: 0; }
+  .text { max-width: 420px; color: var(--body); }
+  .domain { position: relative; display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 32px; align-items: start; padding-block: 36px; border-top: 1px solid var(--anthra); }
+  .domain:last-child { border-bottom: 1px solid var(--anthra); }
+  .num { font-family: var(--serif); font-size: 56px; line-height: 1; color: var(--taupe); }
+  .body { display: flex; flex-direction: column; gap: 10px; }
+  .body p { margin: 0; color: var(--body); }
+  h3 { font-size: 32px; }
+  .example { font-size: var(--t-5); color: var(--taupe-text) !important; }
+  .arrow { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border: 1px solid var(--anthra); border-radius: var(--pill); color: var(--anthra); text-decoration: none; font-size: 20px; transition: background-color .2s, color .2s; }
+  .arrow::before { content: ""; position: absolute; inset: 0; } /* toute la ligne est cliquable */
+  .domain:hover .arrow { background: var(--anthra); color: var(--creme); }
+
+  @media (max-width: 1020px) { .split { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+  @media (max-width: 760px) {
+    .domain { grid-template-columns: 52px minmax(0, 1fr); gap: 16px; padding-block: 28px; }
+    .num { font-size: 44px; }
+    h3 { font-size: 28px; }
+    .arrow { position: static; width: auto; height: auto; border: 0; font-size: 0; }
+  }
+</style>

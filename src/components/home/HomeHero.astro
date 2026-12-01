@@ -1,0 +1,62 @@
+---
+// 1. Haut de page : accroche, titre, présentation, 2 boutons, portrait en arche, ligne de trajectoire.
+// Affiché immédiatement (aucun fondu). Sur mobile, le texte passe avant la photo.
+import Photo from '../Photo.astro';
+import { HOME } from '../../i18n/home';
+import { UI, type Lang } from '../../i18n/ui';
+import { SITE } from '../../config';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = HOME[lang].hero;
+---
+<section class="hero">
+  <svg class="trajectory" aria-hidden="true" viewBox="0 0 1440 760" preserveAspectRatio="none">
+    <path d="M 760 770 C 880 740, 960 620, 1010 470 S 1180 120, 1470 60" stroke="#A7AD9B" />
+    <circle cx="1010" cy="470" r="5" fill="#9A806C" />
+  </svg>
+  <div class="wrap grid">
+    <div class="content">
+      <p class="eyebrow">{t.tagline}</p>
+      <h1 set:html={t.title} />
+      <p class="lead">{t.lead}</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="/contact#demande">{UI[lang].call}</a>
+        <a class="btn btn-ghost" href="/accompagnements">{t.services} <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="meta">{t.meta}</p>
+    </div>
+    <figure>
+      <Photo name="tatiana-rizk" alt={t.photoAlt} class="photo" sizes="(max-width: 760px) 100vw, 520px" box={0.8} priority />
+      <figcaption><strong>{SITE.owner}</strong><span>{t.role}</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero { padding: 72px 0 96px; }
+  .trajectory { top: 40px; height: 760px; }
+  .grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 64px; align-items: end; }
+  .content { display: flex; flex-direction: column; gap: 32px; padding-bottom: 8px; }
+  .content > * { margin: 0; }
+  h1 { font-size: var(--t-h1); line-height: .98; }
+  .lead { max-width: 600px; font-size: var(--t-3); color: var(--body); }
+  .meta { font-size: var(--t-5); color: var(--muted); }
+  figure { position: relative; margin: 0; }
+  figure :global(.photo), figure :global(img) { width: 100%; height: 640px; object-fit: cover; object-position: 50% 20%; border-radius: 240px 240px var(--radius) var(--radius); }
+  figcaption { position: absolute; left: -24px; bottom: 40px; background: var(--paper); padding: 14px 20px; border-radius: var(--radius); font-size: 14px; line-height: 1.4; box-shadow: 0 8px 30px rgba(41, 40, 36, .08); }
+  figcaption strong { display: block; }
+  figcaption span { color: var(--muted); }
+
+  @media (max-width: 1020px) {
+    h1 { font-size: clamp(50px, 8vw, 72px); }
+    figure :global(.photo), figure :global(img) { height: 520px; }
+  }
+  @media (max-width: 760px) {
+    .hero { padding: 32px 0 64px; }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .content { gap: 24px; }
+    figure :global(.photo), figure :global(img) { height: 340px; border-radius: 170px 170px var(--radius) var(--radius); }
+    figcaption { left: 12px; bottom: 12px; }
+  }
+</style>

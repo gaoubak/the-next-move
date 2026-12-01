@@ -1,0 +1,31 @@
+---
+// 4. Manifeste sur fond anthracite : le moment fort de la page.
+import { HOME } from '../../i18n/home';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const t = HOME[Astro.props.lang].manifesto;
+---
+<section class="manifesto on-dark" aria-label={t.eyebrow}>
+  <svg class="trajectory draw" aria-hidden="true" viewBox="0 0 1440 600" preserveAspectRatio="none">
+    <path d="M 1080 620 C 1180 520, 1260 340, 1470 120" stroke="#5F6858" pathLength="1" />
+  </svg>
+  <div class="wrap inner reveal">
+    <p class="eyebrow">{t.eyebrow}</p>
+    <div class="text">
+      {t.paragraphs.map((p) => <p>{p}</p>)}
+    </div>
+    <p class="sign" lang="en">{t.sign}</p>
+  </div>
+</section>
+
+<style>
+  .manifesto { background: var(--anthra); color: var(--creme); overflow: hidden; }
+  .inner { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 40px; max-width: 1080px; }
+  .inner > .eyebrow { margin: 0; }
+  .text { display: flex; flex-direction: column; gap: 28px; font-family: var(--serif); font-size: 44px; font-weight: 300; line-height: 1.22; }
+  .text p { margin: 0; }
+  .sign { margin: 0; font-family: var(--serif); font-style: italic; font-size: 40px; line-height: 1.2; color: var(--taupe-light); }
+  @media (max-width: 1020px) { .text { font-size: 34px; } .sign { font-size: 32px; } }
+  @media (max-width: 760px) { .text { font-size: 27px; } .sign { font-size: 26px; } }
+</style>

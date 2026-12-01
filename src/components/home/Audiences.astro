@@ -1,0 +1,47 @@
+---
+// 5. 02 — Pour qui : 3 cartes avec les signatures Start strong / Move forward / Work smarter.
+import { HOME } from '../../i18n/home';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const t = HOME[Astro.props.lang].audiences;
+const tones = ['', 'olive', 'taupe'];
+---
+<section class="audiences">
+  <div class="wrap stack">
+    <div class="section-head reveal">
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2>{t.title}</h2>
+    </div>
+    <div class="cards" data-stagger>
+      {t.items.map((a, i) => (
+        <article class:list={['card', tones[i]]}>
+          <p class="eyebrow" lang="en">{a.sign}</p>
+          <h3>{a.title}</h3>
+          <p class="text">{a.text}</p>
+          <ul>{a.list.map((li) => <li>{li}</li>)}</ul>
+          <a class="link-arrow" href={a.href}>{a.link}</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .stack { display: flex; flex-direction: column; gap: 56px; }
+  .section-head { display: flex; flex-direction: column; gap: 20px; max-width: 760px; }
+  .section-head > * { margin: 0; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .card { display: flex; flex-direction: column; gap: 18px; padding: 36px; background: var(--paper); border-radius: var(--radius); border-top: 3px solid var(--sauge); }
+  .card.olive { border-top-color: var(--olive); }
+  .card.taupe { border-top-color: var(--taupe); }
+  .card > * { margin: 0; }
+  .card .eyebrow { font-size: 12px; }
+  h3 { font-size: 32px; }
+  .text { color: var(--body); }
+  ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 16px; font-weight: 500; }
+  li { padding-top: 8px; border-top: 1px solid var(--line); }
+  .link-arrow { margin-top: auto; }
+  @media (max-width: 1020px) { .cards { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+  @media (max-width: 760px) { .card { padding: 28px; } h3 { font-size: 28px; } .stack { gap: 40px; } }
+</style>
