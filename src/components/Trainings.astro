@@ -40,6 +40,7 @@ const plates: Record<string, { photo: string; alt: string; pos: string }> = {
             <p class="tagline">{data.tagline}</p>
             <p><b>Pour qui :</b> {data.audience}</p>
             <p class="pre"><b>Prérequis :</b> {data.prerequisites}</p>
+            <p class="price"><b>Tarif :</b> sur devis, selon le format (individuel, groupe ou équipe).</p>
           </div>
           <div class="skills" data-stagger>
             <h4>À l’issue, vous serez capable de</h4>
@@ -87,7 +88,8 @@ const plates: Record<string, { photo: string; alt: string; pos: string }> = {
   .lvl i.on { background: var(--olive); }
   h3 { font-size: var(--t-2); margin-bottom: 10px; }
   .tagline { font-family: var(--serif); font-size: var(--t-3); line-height: 1.4; color: var(--olive); }
-  .pre { margin: 0; }
+  .pre { margin: 0 0 .6em; }
+  .price { margin: 0; }
   h4 { font-size: var(--t-4); font-weight: 600; margin: 0 0 12px; }
   .skills .ticks { margin-bottom: 28px; }
 

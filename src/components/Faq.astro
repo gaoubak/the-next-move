@@ -3,10 +3,10 @@
 import { getCollection } from 'astro:content';
 import Photo from './Photo.astro';
 
-interface Props { eyebrow?: string; photo?: string; alt?: string; caption?: string }
-const { eyebrow, photo, alt = '', caption } = Astro.props;
+interface Props { page?: 'accompagnements' | 'formations'; eyebrow?: string; photo?: string; alt?: string; caption?: string }
+const { page = 'accompagnements', eyebrow, photo, alt = '', caption } = Astro.props;
 
-const faq = (await getCollection('faq')).sort((a, b) => a.data.order - b.data.order);
+const faq = (await getCollection('faq', ({ data }) => data.pages.includes(page))).sort((a, b) => a.data.order - b.data.order);
 
 // Les réponses acceptent des liens au format [texte](/adresse).
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

@@ -19,6 +19,7 @@ const { id, data } = offer;
       <p class="eyebrow">{String(index + 1).padStart(2, '0')} — {data.tag}</p>
       <h2>{data.title}</h2>
       <p class="short">{data.short}</p>
+      <p class="price">Tarif sur devis, établi après l’appel découverte.</p>
       {data.photo && <Photo name={data.photo} alt={data.alt} class="pic" sizes="(max-width: 1020px) 90vw, 400px" box={1.2} />}
     </div>
     <div class="items" data-stagger>
@@ -45,6 +46,7 @@ const { id, data } = offer;
   h2 { font-size: clamp(36px, 3.6vw, 52px); margin-bottom: 20px; }
   .short { font-size: var(--t-3); line-height: 1.5; color: var(--body); max-width: 30ch; }
   .intro :global(.pic) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-top: 32px; border-radius: var(--radius) var(--radius) 120px var(--radius); }
+  .price { margin: 0; font-size: var(--t-5); font-weight: 600; color: var(--taupe-text); }
   .items { display: grid; gap: 16px; }
   .item { background: var(--paper); padding: 32px clamp(24px, 3vw, 40px); border-radius: var(--radius); border-top: 3px solid var(--sauge); }
   .tone .item { background: var(--creme); }

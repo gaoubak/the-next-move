@@ -113,6 +113,7 @@ const fr = {
   impact: {
     eyebrow: '05 — Impact',
     title: 'Ce que ça change, concrètement.',
+    talk: 'Intervention',
   },
   cta: {
     eyebrow: 'Prochaine étape',
@@ -230,6 +231,7 @@ const en: typeof fr = {
   impact: {
     eyebrow: '05 — Impact',
     title: 'What it changes, concretely.',
+    talk: 'Talk',
   },
   cta: {
     eyebrow: 'Next step',

@@ -3,24 +3,55 @@
     "id": "format",
     "order": 1,
     "question": "À distance ou en présentiel ?",
-    "answer": "Les deux, selon le format : individuel, petit groupe ou équipe."
+    "answer": "Les deux, selon le format : individuel, petit groupe ou équipe.",
+    "pages": [
+      "accompagnements"
+    ]
   },
   {
     "id": "par-ou-commencer",
     "order": 2,
     "question": "Par où commencer sans savoir quel format choisir ?",
-    "answer": "Par l’appel découverte : 15 minutes, gratuit et sans engagement, pour comprendre votre besoin et vous orienter vers le format adapté."
+    "answer": "Par l’appel découverte : 15 minutes, gratuit et sans engagement, pour comprendre votre besoin et vous orienter vers le format adapté.",
+    "pages": [
+      "accompagnements"
+    ]
+  },
+  {
+    "id": "tarifs",
+    "order": 3,
+    "question": "Combien coûte un accompagnement et combien de séances faut-il ?",
+    "answer": "Chaque accompagnement est sur devis. Le nombre de séances dépend de votre situation et de vos objectifs : nous le définissons ensemble lors de l’appel découverte.",
+    "pages": [
+      "accompagnements"
+    ]
   },
   {
     "id": "entreprises",
-    "order": 3,
+    "order": 4,
     "question": "Comment se passe une formation en entreprise ?",
-    "answer": "Un premier échange permet de comprendre vos besoins et le niveau des participants. Je vous propose ensuite un programme adapté à vos métiers et à vos cas d’usage."
+    "answer": "Un premier échange permet de comprendre vos besoins et le niveau des participants. Je vous propose ensuite un programme adapté à vos métiers et à vos cas d’usage.",
+    "pages": [
+      "accompagnements"
+    ]
   },
   {
     "id": "niveau-ia",
-    "order": 4,
+    "order": 5,
     "question": "Faut-il déjà connaître l’IA ?",
-    "answer": "Non. [IA Essentiels](/formations#ia-essentiels) est conçue pour débuter sans jargon. [IA au travail](/formations#ia-au-travail) et [IA professionnelle](/formations#ia-professionnelle) permettent ensuite d’aller plus loin."
+    "answer": "Non. [IA Essentiels](/formations#ia-essentiels) est conçue pour débuter sans jargon. [IA au travail](/formations#ia-au-travail) et [IA professionnelle](/formations#ia-professionnelle) permettent ensuite d’aller plus loin.",
+    "pages": [
+      "accompagnements",
+      "formations"
+    ]
+  },
+  {
+    "id": "formation-entreprise",
+    "order": 6,
+    "question": "Et pour mon entreprise ?",
+    "answer": "Les formations peuvent être adaptées à votre équipe : programme sur mesure, dans vos locaux ou à distance. Elles sont proposées sur devis, après un premier échange.",
+    "pages": [
+      "formations"
+    ]
   }
 ]

@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Trainings from '../components/Trainings.astro';
 import LevelQuiz from '../components/LevelQuiz.astro';
+import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { SITE } from '../config';
 import { contactHref } from '../lib/contact';
@@ -25,5 +26,6 @@ import { contactHref } from '../lib/contact';
 
   <Trainings />
   <LevelQuiz />
+  <Faq page="formations" eyebrow="03 — Questions fréquentes" />
   <CtaBand title="Envie de passer à la pratique ?" text="Parlons de votre niveau, de vos outils et de vos situations de travail pour choisir la bonne formation." href={contactHref(undefined, 'ia')} />
 </Base>

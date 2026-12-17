@@ -54,7 +54,13 @@ const trainings = defineCollection({
 
 const faq = defineCollection({
   loader: file('src/content/faq.json'),
-  schema: z.object({ order: z.number(), question: z.string(), answer: z.string() }),
+  // pages : où la question s'affiche. answer accepte des liens [texte](/adresse).
+  schema: z.object({
+    order: z.number(),
+    question: z.string(),
+    answer: z.string(),
+    pages: z.array(z.enum(['accompagnements', 'formations'])).default(['accompagnements']),
+  }),
 });
 
 // Un fichier .md par témoignage. Les fichiers commençant par « _ » sont ignorés (modèle).
@@ -79,4 +85,11 @@ const articles = defineCollection({
   }),
 });
 
-export const collections = { offers, trainings, faq, testimonials, clients, articles };
+// Interventions et conférences (section « Impact » de l'accueil), en français et en anglais.
+const localized = z.object({ fr: z.string(), en: z.string() });
+const interventions = defineCollection({
+  loader: file('src/content/interventions.json'),
+  schema: z.object({ order: z.number(), org: z.string(), title: localized, text: localized }),
+});
+
+export const collections = { offers, trainings, faq, testimonials, clients, articles, interventions };
