@@ -1,0 +1,72 @@
+---
+// Accompagnements (/accompagnements) et Services (/en/services) : les trois publics et leurs offres.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import OfferBlock from '../OfferBlock.astro';
+import Method from '../Method.astro';
+import Faq from '../Faq.astro';
+import CtaBand from '../CtaBand.astro';
+import { SITE } from '../../config';
+import { tr, type Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  fr: {
+    title: `Accompagnements — ${SITE.name}`,
+    description: 'Accompagnements pour les jeunes, les professionnels et les entreprises : orientation, projet professionnel, reconversion, organisation, méthodes de travail et IA.',
+    crumb: 'Accompagnements',
+    heading: 'Avancer avec méthode.',
+    lead: 'Trois publics, une même façon de travailler : partir de votre situation et de vos ambitions pour construire des étapes concrètes.',
+    alt: `${SITE.owner} en séance de travail`,
+    jump: 'Accès rapide',
+    methodEyebrow: '04 — La méthode',
+    methodTitle: 'Une méthode, quatre mouvements.',
+    methodIntro: 'Chaque accompagnement suit le même fil : partir de votre situation réelle et aboutir à des étapes claires.',
+    faqEyebrow: '05 — Questions fréquentes',
+  },
+  en: {
+    title: `Services — ${SITE.name}`,
+    description: 'Support for students, professionals and organisations: career guidance, career plans, career change, organisation, ways of working and AI.',
+    crumb: 'Services',
+    heading: 'Moving forward with method.',
+    lead: 'Three audiences, one way of working: start from your situation and your ambitions to build concrete steps.',
+    alt: `${SITE.owner} during a work session`,
+    jump: 'Quick links',
+    methodEyebrow: '04 — The method',
+    methodTitle: 'One method, four moves.',
+    methodIntro: 'Every engagement follows the same thread: start from your real situation and end with clear steps.',
+    faqEyebrow: '05 — Frequently asked questions',
+  },
+}[lang];
+
+const offers = (await getCollection('offers')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title={t.title} description={t.description}>
+  <PageHero
+    crumbs={[{ label: t.crumb }]}
+    eyebrow="Human first. Technology forward."
+    title={t.heading}
+    lead={t.lead}
+    photo="tatiana-rizk-seance"
+    alt={t.alt}
+    pos="40% 30%"
+  >
+    <nav class="jump" aria-label={t.jump}>
+      {offers.map((o) => <a href={`#${o.id}`}>{tr(o.data, lang).title}</a>)}
+    </nav>
+  </PageHero>
+
+  {offers.map((offer, i) => <OfferBlock offer={offer} index={i} tone={i % 2 === 0} />)}
+
+  <Method lang={lang} eyebrow={t.methodEyebrow} title={t.methodTitle} intro={t.methodIntro} />
+  <Faq eyebrow={t.faqEyebrow} />
+  <CtaBand />
+</Base>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; }
+  .jump a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 18px; border: 1px solid var(--line-strong); border-radius: var(--pill); font-size: 15px; font-weight: 600; text-decoration: none; transition: background-color .2s, color .2s, border-color .2s; }
+  .jump a:hover { background: var(--anthra); border-color: var(--anthra); color: var(--creme); }
+</style>

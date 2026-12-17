@@ -1,0 +1,64 @@
+---
+// Formations IA (/formations) et AI training (/en/ai-training).
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import Trainings from '../Trainings.astro';
+import LevelQuiz from '../LevelQuiz.astro';
+import Faq from '../Faq.astro';
+import CtaBand from '../CtaBand.astro';
+import { SITE } from '../../config';
+import { contactHref } from '../../lib/contact';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  fr: {
+    title: `Formations IA — ${SITE.name}`,
+    description: 'Formations à l’intelligence artificielle générative en trois niveaux, IA Essentiels, IA au travail et IA professionnelle, centrées sur des situations de travail réelles.',
+    crumb: 'Formations IA',
+    heading: 'L’IA générative au travail.',
+    lead: 'Trois niveaux, sans jargon, construits à partir de cas concrets. En individuel, en petit groupe ou en équipe, en présentiel ou à distance.',
+    alt: 'Une femme réfléchit, la main sous le menton, devant son ordinateur',
+    quiz: 'Quel niveau pour moi ?',
+    levels: 'Voir les trois niveaux',
+    faqEyebrow: '03 — Questions fréquentes',
+    ctaTitle: 'Envie de passer à la pratique ?',
+    ctaText: 'Parlons de votre niveau, de vos outils et de vos situations de travail pour choisir la bonne formation.',
+  },
+  en: {
+    title: `AI training — ${SITE.name}`,
+    description: 'Generative AI training in three levels, AI Essentials, AI at Work and Advanced AI, built around real work situations.',
+    crumb: 'AI training',
+    heading: 'Generative AI at work.',
+    lead: 'Three levels, no jargon, built from concrete cases. One-to-one, in small groups or as a team, in person or online.',
+    alt: 'A woman thinking, chin in hand, in front of her computer',
+    quiz: 'Which level is right for me?',
+    levels: 'See the three levels',
+    faqEyebrow: '03 — Frequently asked questions',
+    ctaTitle: 'Ready to put it into practice?',
+    ctaText: 'Let’s talk about your level, your tools and your work situations to choose the right course.',
+  },
+}[lang];
+---
+<Base title={t.title} description={t.description}>
+  <PageHero
+    crumbs={[{ label: t.crumb }]}
+    eyebrow="Human first. Technology forward."
+    title={t.heading}
+    lead={t.lead}
+    photo="tnm-reflexion"
+    alt={t.alt}
+    pos="30% 45%"
+  >
+    <div class="btns">
+      <a class="btn btn-primary" href="#quiz">{t.quiz}</a>
+      <a class="btn btn-ghost" href="#niveaux">{t.levels} <span aria-hidden="true">→</span></a>
+    </div>
+  </PageHero>
+
+  <Trainings />
+  <LevelQuiz />
+  <Faq page="formations" eyebrow={t.faqEyebrow} />
+  <CtaBand title={t.ctaTitle} text={t.ctaText} href={contactHref(undefined, 'ia', undefined, lang)} />
+</Base>

@@ -1,7 +1,7 @@
 ---
 // 9. Conclusion « Make your next move. » sur fond sauge, avec le bouton d'appel découverte.
 import { HOME } from '../../i18n/home';
-import { UI, type Lang } from '../../i18n/ui';
+import { UI, localize, type Lang } from '../../i18n/ui';
 import { SITE } from '../../config';
 
 interface Props { lang: Lang }
@@ -17,7 +17,7 @@ const t = HOME[lang].cta;
     <h2 lang="en">Make your <em>next move.</em></h2>
     <p class="text">{t.text}</p>
     <div class="btns">
-      <a class="btn btn-dark" href="/contact#demande">{UI[lang].call}</a>
+      <a class="btn btn-dark" href={localize('/contact#demande', lang)}>{UI[lang].call}</a>
       <a class="mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>
     </div>
   </div>

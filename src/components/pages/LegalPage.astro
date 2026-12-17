@@ -1,0 +1,98 @@
+---
+// Mentions légales (/mentions-legales) et Legal notice (/en/legal-notice).
+// Droit belge : Code de droit économique, art. III.74 et XII.6.
+// Les champs de LEGAL (config.ts) ne s'affichent que lorsqu'ils sont renseignés : rien de provisoire n'est publié.
+// ⚠️ Pour un prestataire de services en Belgique, le numéro BCE, la TVA éventuelle et une adresse géographique
+// font partie des mentions obligatoires. À compléter dans config.ts dès qu'ils sont disponibles (prévu en janvier 2027),
+// et à valider avant publication si l'adresse ne doit pas être celle du lieu de réception (ex. domiciliation).
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import { SITE, LEGAL } from '../../config';
+import { localize, type Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  fr: {
+    title: `Mentions légales — ${SITE.name}`,
+    description: 'Mentions légales du site The Next Move.',
+    heading: 'Mentions légales',
+    lead: 'Qui édite ce site, qui l’héberge et à qui appartiennent ses contenus.',
+    editor: 'Éditeur du site',
+    rows: { name: 'Nom', status: 'Statut', bce: 'Numéro d’entreprise (BCE)', vat: 'Numéro de TVA', address: 'Adresse', contact: 'Contact' },
+    design: 'Conception et réalisation',
+    hosting: 'Hébergement',
+    host: 'Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis.',
+    ip: 'Propriété intellectuelle',
+    ipText: `Les textes, le logo et les photographies de ce site appartiennent à ${SITE.owner}, sauf mention contraire. Toute reproduction sans autorisation préalable est interdite. Les visuels d’ambiance ont été créés spécialement pour ce site.`,
+    data: 'Données personnelles',
+    dataBefore: 'La façon dont les informations transmises par le formulaire ou par e-mail sont traitées est décrite dans la ',
+    dataLink: 'politique de confidentialité',
+  },
+  en: {
+    title: `Legal notice — ${SITE.name}`,
+    description: 'Legal notice for The Next Move website.',
+    heading: 'Legal notice',
+    lead: 'Who publishes this website, who hosts it and who owns its content.',
+    editor: 'Website publisher',
+    rows: { name: 'Name', status: 'Legal status', bce: 'Company number (BCE/KBO)', vat: 'VAT number', address: 'Address', contact: 'Contact' },
+    design: 'Design and development',
+    hosting: 'Hosting',
+    host: 'Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, United States.',
+    ip: 'Intellectual property',
+    ipText: `The texts, logo and photographs on this website belong to ${SITE.owner}, unless stated otherwise. Any reproduction without prior permission is prohibited. The mood visuals were created specifically for this website.`,
+    data: 'Personal data',
+    dataBefore: 'How information sent through the form or by email is handled is described in the ',
+    dataLink: 'privacy policy',
+  },
+}[lang];
+
+const editor = [
+  { k: t.rows.name, v: `${SITE.owner}, ${SITE.name}` },
+  { k: t.rows.status, v: LEGAL.status },
+  { k: t.rows.bce, v: LEGAL.bce },
+  { k: t.rows.vat, v: LEGAL.vat },
+  { k: t.rows.address, v: LEGAL.address },
+].filter((row) => row.v);
+---
+<Base title={t.title} description={t.description} noindex>
+  <section class="legal">
+    <div class="wrap">
+      <Breadcrumb items={[{ label: t.heading }]} />
+      <h1>{t.heading}</h1>
+      <p class="lead">{t.lead}</p>
+
+      <h2>{t.editor}</h2>
+      <dl>
+        {editor.map((row) => <div><dt>{row.k}</dt><dd>{row.v}</dd></div>)}
+        <div><dt>{t.rows.contact}</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
+      </dl>
+
+      <h2>{t.design}</h2>
+      <p>Minoh</p>
+
+      <h2>{t.hosting}</h2>
+      <p>{t.host} <a href="https://www.netlify.com" rel="noopener">www.netlify.com</a></p>
+
+      <h2>{t.ip}</h2>
+      <p>{t.ipText}</p>
+
+      <h2>{t.data}</h2>
+      <p>{t.dataBefore}<a href={localize('/confidentialite', lang)}>{t.dataLink}</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal { padding: 40px 0 120px; }
+  .legal .wrap { max-width: 820px; }
+  h1 { font-size: var(--t-1); font-weight: 300; letter-spacing: -.03em; margin: 40px 0 12px; }
+  .lead { font-size: var(--t-3); line-height: 1.45; max-width: 44ch; }
+  h2 { font-size: var(--t-3); font-family: var(--sans); font-weight: 600; letter-spacing: 0; margin: 40px 0 12px; }
+  dl { margin: 0; display: grid; gap: 8px; }
+  dl div { display: grid; grid-template-columns: 220px 1fr; gap: 16px; }
+  dt { font-weight: 600; }
+  dd { margin: 0; }
+  a { color: var(--olive); text-underline-offset: 3px; }
+  @media (max-width: 640px) { dl div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+</style>

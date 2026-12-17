@@ -5,7 +5,6 @@
 import { getCollection, render } from 'astro:content';
 import { HOME } from '../../i18n/home';
 import type { Lang } from '../../i18n/ui';
-import { SITE } from '../../config';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -13,13 +12,16 @@ const t = HOME[lang].impact;
 const talks = (await getCollection('interventions')).sort((a, b) => a.data.order - b.data.order);
 const entries = (await getCollection('testimonials')).sort((a, b) => a.data.order - b.data.order);
 const items = await Promise.all(entries.map(async (e) => ({ ...e, Content: (await render(e)).Content })));
+// Sans témoignage client, la section présente les interventions de Tatiana : pas de titre « ce que ça change »
+// ni de mise en forme d'avis client (guillemet, signature) pour son propre récit.
+const onlyTalks = items.length === 0;
 ---
 {(talks.length > 0 || items.length > 0) && (
   <section class="impact" id="impact">
     <div class="wrap stack">
       <div class="reveal">
-        <p class="eyebrow">{t.eyebrow}</p>
-        <h2>{t.title}</h2>
+        <p class="eyebrow">{onlyTalks ? t.eyebrowTalks : t.eyebrow}</p>
+        <h2>{onlyTalks ? t.titleTalks : t.title}</h2>
       </div>
 
       {talks.map(({ data }) => (
@@ -28,10 +30,10 @@ const items = await Promise.all(entries.map(async (e) => ({ ...e, Content: (awai
             <p class="eyebrow">{t.talk} · {data.org}</p>
             <h3>{data.title[lang]}</h3>
           </div>
-          <figure>
-            <blockquote><p>{data.text[lang]}</p></blockquote>
-            <figcaption>{SITE.owner}</figcaption>
-          </figure>
+          <div class="story">
+            <p class="label">{t.feedback}</p>
+            <p>{data.text[lang]}</p>
+          </div>
         </article>
       ))}
 
@@ -58,11 +60,9 @@ const items = await Promise.all(entries.map(async (e) => ({ ...e, Content: (awai
   .talk { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 96px; padding: 48px; background: var(--paper); border-radius: var(--radius); border-top: 3px solid var(--taupe); }
   .talk .eyebrow { margin-bottom: 16px; }
   .talk h3 { font-size: 32px; }
-  .talk figure { margin: 0; display: flex; flex-direction: column; gap: 20px; }
-  .talk blockquote { margin: 0; font-family: var(--serif); font-size: 24px; line-height: 1.45; color: var(--anthra); }
-  .talk blockquote p { margin: 0; }
-  .talk blockquote p::before { content: "“"; display: block; font-size: 56px; line-height: .6; color: var(--sauge); margin-bottom: 8px; }
-  .talk figcaption { font-size: var(--t-5); font-weight: 600; color: var(--muted); }
+  .story { display: flex; flex-direction: column; gap: 16px; }
+  .story p { margin: 0; font-family: var(--serif); font-size: 24px; line-height: 1.45; color: var(--anthra); }
+  .story .label { font-family: var(--sans); font-size: var(--t-5); font-weight: 600; color: var(--muted); }
 
   .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .card { margin: 0; display: flex; flex-direction: column; gap: 24px; padding: 32px; background: var(--paper); border-radius: var(--radius); border-top: 3px solid var(--sauge); }
@@ -79,6 +79,6 @@ const items = await Promise.all(entries.map(async (e) => ({ ...e, Content: (awai
     .stack { gap: 40px; }
     .talk { padding: 28px 24px; }
     .talk h3 { font-size: 28px; }
-    .talk blockquote { font-size: 20px; }
+    .story p:not(.label) { font-size: 20px; }
   }
 </style>

@@ -113,7 +113,11 @@ const fr = {
   impact: {
     eyebrow: '05 — Impact',
     title: 'Ce que ça change, concrètement.',
+    // Utilisés tant qu'il n'y a que des interventions, sans témoignage client
+    eyebrowTalks: '05 — Interventions',
+    titleTalks: 'Sur le terrain.',
     talk: 'Intervention',
+    feedback: 'Mon retour d’expérience',
   },
   cta: {
     eyebrow: 'Prochaine étape',
@@ -231,7 +235,10 @@ const en: typeof fr = {
   impact: {
     eyebrow: '05 — Impact',
     title: 'What it changes, concretely.',
+    eyebrowTalks: '05 — Talks',
+    titleTalks: 'In the field.',
     talk: 'Talk',
+    feedback: 'My take on it',
   },
   cta: {
     eyebrow: 'Next step',

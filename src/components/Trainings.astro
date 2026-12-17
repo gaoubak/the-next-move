@@ -4,24 +4,54 @@
 import Photo from './Photo.astro';
 import { getTrainings } from '../lib/content';
 import { contactHref } from '../lib/contact';
+import { langOf, tr } from '../i18n/ui';
 
 interface Props { heading?: string; intro?: string; pictures?: boolean } // pictures: false sur une page qui a déjà ses propres images
-const {
-  pictures = true,
-  heading = 'Trois niveaux pour progresser',
-  intro = 'Trois parcours de montée en compétences, de la découverte de l’IA générative à des usages avancés, toujours à partir de situations de travail réelles.',
-} = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const t = {
+  fr: {
+    eyebrow: '01 — Les niveaux',
+    heading: 'Trois niveaux pour progresser',
+    intro: 'Trois parcours de montée en compétences, de la découverte de l’IA générative à des usages avancés, toujours à partir de situations de travail réelles.',
+    level: (n: number) => `Niveau ${n} sur 3`,
+    audience: 'Pour qui :',
+    prerequisites: 'Prérequis :',
+    price: 'Tarif :',
+    priceText: 'sur devis, selon le format (individuel, groupe ou équipe).',
+    skills: 'À l’issue, vous serez capable de',
+    ask: 'Échanger sur cette formation',
+    program: 'Découvrir le programme détaillé',
+    programTitle: 'Au programme',
+    applications: 'Applications pratiques',
+  },
+  en: {
+    eyebrow: '01 — The levels',
+    heading: 'Three levels to progress',
+    intro: 'Three upskilling paths, from discovering generative AI to advanced uses, always based on real work situations.',
+    level: (n: number) => `Level ${n} of 3`,
+    audience: 'Who it’s for:',
+    prerequisites: 'Prerequisites:',
+    price: 'Price:',
+    priceText: 'on quotation, depending on the format (one-to-one, group or team).',
+    skills: 'By the end, you will be able to',
+    ask: 'Talk about this course',
+    program: 'See the detailed programme',
+    programTitle: 'Programme',
+    applications: 'Hands-on applications',
+  },
+}[lang];
+const { pictures = true, heading = t.heading, intro = t.intro } = Astro.props;
 
-const trainings = await getTrainings();
-const plates: Record<string, { photo: string; alt: string; pos: string }> = {
-  'ia-essentiels': { photo: 'tnm-bureau', alt: 'Bureau en pierre claire : carnet, planning, horloge et ordinateur', pos: '40% 50%' },
-  'ia-au-travail': { photo: 'tnm-carnet', alt: 'Carnet ouvert sur une liste du jour et un planning, à côté d’un ordinateur', pos: '55% 60%' },
-  'ia-professionnelle': { photo: 'tnm-poste-ia', alt: 'Bureau lumineux, ordinateur ouvert sur un plan de travail, carnet et notes à côté', pos: '50% 45%' },
+const trainings = (await getTrainings()).map((e) => ({ id: e.id, data: tr(e.data, lang) }));
+const plates: Record<string, { photo: string; alt: { fr: string; en: string }; pos: string }> = {
+  'ia-essentiels': { photo: 'tnm-bureau', alt: { fr: 'Bureau en pierre claire : carnet, planning, horloge et ordinateur', en: 'Light stone desk with a notebook, planner, clock and computer' }, pos: '40% 50%' },
+  'ia-au-travail': { photo: 'tnm-carnet', alt: { fr: 'Carnet ouvert sur une liste du jour et un planning, à côté d’un ordinateur', en: 'Notebook open on a to-do list and a planner, next to a computer' }, pos: '55% 60%' },
+  'ia-professionnelle': { photo: 'tnm-poste-ia', alt: { fr: 'Bureau lumineux, ordinateur ouvert sur un plan de travail, carnet et notes à côté', en: 'Bright desk with a laptop open on a work plan, a notebook and notes beside it' }, pos: '50% 45%' },
 };
 ---
 <section class="trainings-section" id="niveaux">
   <div class="wrap head">
-    <div class="reveal"><p class="eyebrow">01 — Les niveaux</p><h2>{heading}</h2></div>
+    <div class="reveal"><p class="eyebrow">{t.eyebrow}</p><h2>{heading}</h2></div>
     <p class="reveal">{intro}</p>
   </div>
   {trainings.map(({ id, data }, i) => {
@@ -30,36 +60,36 @@ const plates: Record<string, { photo: string; alt: string; pos: string }> = {
       <article class:list={['training', { tone: i % 2 === 1 }]} id={id}>
         <div class:list={['wrap row', { 'no-pic': !pictures }]}>
           {pictures && <div class="pic reveal" style={`--pos:${p.pos}`}>
-            <Photo name={p.photo} alt={p.alt} sizes="(max-width: 1020px) 90vw, 380px" />
+            <Photo name={p.photo} alt={p.alt[lang]} sizes="(max-width: 1020px) 90vw, 380px" />
           </div>}
           <div class="main" data-stagger>
-            <div class="lvl" role="img" aria-label={`Niveau ${data.level} sur 3`}>
+            <div class="lvl" role="img" aria-label={t.level(data.level)}>
               {[1, 2, 3].map((n) => <i class:list={{ on: n <= data.level }}></i>)}
             </div>
             <h3>{data.title}</h3>
             <p class="tagline">{data.tagline}</p>
-            <p><b>Pour qui :</b> {data.audience}</p>
-            <p class="pre"><b>Prérequis :</b> {data.prerequisites}</p>
-            <p class="price"><b>Tarif :</b> sur devis, selon le format (individuel, groupe ou équipe).</p>
+            <p><b>{t.audience}</b> {data.audience}</p>
+            <p class="pre"><b>{t.prerequisites}</b> {data.prerequisites}</p>
+            <p class="price"><b>{t.price}</b> {t.priceText}</p>
           </div>
           <div class="skills" data-stagger>
-            <h4>À l’issue, vous serez capable de</h4>
+            <h4>{t.skills}</h4>
             <ul class="ticks">{data.skills.map((s) => <li>{s}</li>)}</ul>
-            <a class="btn btn-primary" href={contactHref(undefined, 'ia', id)}>Échanger sur cette formation</a>
+            <a class="btn btn-primary" href={contactHref(undefined, 'ia', id, lang)}>{t.ask}<span class="sr-only">{lang === 'fr' ? ' : ' : ': '}{data.title}</span></a>
           </div>
         </div>
 
         <div class="wrap">
           <details class="program">
-            <summary>Découvrir le programme détaillé<span class="sign" aria-hidden="true"></span></summary>
+            <summary>{t.program}<span class="sign" aria-hidden="true"></span></summary>
             <div class="program-body">
               <div class="desc">{data.description.map((d) => <p>{d}</p>)}</div>
               <div>
-                <h4>Au programme</h4>
+                <h4>{t.programTitle}</h4>
                 <ul>{data.program.map((x) => <li>{x}</li>)}</ul>
               </div>
               <div>
-                <h4>Applications pratiques</h4>
+                <h4>{t.applications}</h4>
                 <ul>{data.applications.map((x) => <li>{x}</li>)}</ul>
               </div>
             </div>

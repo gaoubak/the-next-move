@@ -20,6 +20,7 @@ const offers = defineCollection({
       request: z.enum(['orientation', 'organisation', 'ia', 'autre']),
       link: z.object({ href: z.string(), label: z.string() }).optional(),
     })),
+    en: z.any().optional(), // version anglaise, mêmes champs (voir tr() dans src/i18n/ui.ts)
   }),
 });
 
@@ -48,6 +49,7 @@ const trainings = defineCollection({
     program: z.array(z.string()), // « Au programme »
     applications: z.array(z.string()), // applications pratiques
     skills: z.array(z.string()), // « À l'issue de la formation, vous serez capable de »
+    en: z.any().optional(), // version anglaise, mêmes champs
   }),
 });
 
@@ -60,6 +62,7 @@ const faq = defineCollection({
     question: z.string(),
     answer: z.string(),
     pages: z.array(z.enum(['accompagnements', 'formations'])).default(['accompagnements']),
+    en: z.any().optional(), // version anglaise : question, answer
   }),
 });
 

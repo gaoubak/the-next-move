@@ -1,17 +1,26 @@
-// Langues du site et textes communes (en-tête, pied de page, boutons).
-// Français : pages à la racine (/). Anglais : pages sous /en/ (pour l'instant, l'accueil seulement).
+// Langues du site et textes communs (en-tête, pied de page, boutons).
+// Français : pages à la racine (/). Anglais : pages sous /en/, avec des adresses en anglais.
 export type Lang = 'fr' | 'en';
 
 // Pages qui existent en anglais : chemin français → chemin anglais.
-// Ajouter une ligne ici quand une page est traduite ; le sélecteur FR | EN et les balises hreflang suivent.
+// Le sélecteur FR | EN, les balises hreflang et la fonction localize() s'en servent.
 export const TRANSLATED: Record<string, string> = {
   '/': '/en/',
+  '/accompagnements': '/en/services',
+  '/formations': '/en/ai-training',
+  '/a-propos': '/en/about',
+  '/contact': '/en/contact',
+  '/merci': '/en/thank-you',
+  '/mentions-legales': '/en/legal-notice',
+  '/confidentialite': '/en/privacy',
 };
 
 export const UI = {
   fr: {
     skip: 'Aller au contenu',
     home: 'accueil',
+    homeCrumb: 'Accueil',
+    breadcrumb: 'Fil d’Ariane',
     navLabel: 'Navigation principale',
     nav: [
       { href: '/accompagnements', label: 'Accompagnements' },
@@ -31,15 +40,20 @@ export const UI = {
     legal: 'Mentions légales',
     privacy: 'Confidentialité',
     madeBy: 'Site réalisé par Minoh',
+    images: 'Images',
+    publicDomain: 'domaine public',
+    backHome: 'Retour à l’accueil',
   },
   en: {
     skip: 'Skip to content',
     home: 'home',
+    homeCrumb: 'Home',
+    breadcrumb: 'Breadcrumb',
     navLabel: 'Main navigation',
     nav: [
-      { href: '/accompagnements', label: 'Services' },
-      { href: '/formations', label: 'AI training' },
-      { href: '/a-propos', label: 'About' },
+      { href: '/en/services', label: 'Services' },
+      { href: '/en/ai-training', label: 'AI training' },
+      { href: '/en/about', label: 'About' },
     ],
     resources: 'Resources',
     contact: 'Get in touch',
@@ -54,6 +68,9 @@ export const UI = {
     legal: 'Legal notice',
     privacy: 'Privacy',
     madeBy: 'Website by Minoh',
+    images: 'Images',
+    publicDomain: 'public domain',
+    backHome: 'Back to home',
   },
 } as const;
 
@@ -62,12 +79,36 @@ export function langOf(pathname: string): Lang {
   return pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'fr';
 }
 
+const norm = (p: string) => (p === '/' ? '/' : p.replace(/\/$/, ''));
+
 export function alternates(pathname: string): { fr: string; en: string | null } {
-  const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  const path = norm(pathname);
   if (langOf(pathname) === 'en') {
-    const fr = Object.entries(TRANSLATED).find(([, en]) => en === path)?.[0] ?? '/';
-    return { fr, en: path };
+    const fr = Object.entries(TRANSLATED).find(([, en]) => norm(en) === path)?.[0] ?? '/';
+    return { fr, en: pathname };
   }
-  const key = path === '/' ? '/' : path.replace(/\/$/, '');
-  return { fr: key, en: TRANSLATED[key] ?? null };
+  return { fr: path, en: TRANSLATED[path] ?? null };
+}
+
+// Adresse d'une page française dans la langue voulue, ancre et paramètres compris :
+// localize('/contact?profil=jeunes#demande', 'en') → '/en/contact?profil=jeunes#demande'.
+export function localize(href: string, lang: Lang): string {
+  if (lang === 'fr' || !href.startsWith('/')) return href;
+  const [, path = '/', rest = ''] = href.match(/^([^?#]*)(.*)$/) ?? [];
+  return (TRANSLATED[norm(path || '/')] ?? path) + rest;
+}
+
+// Contenu traduit (JSON de src/content) : les champs de « en » remplacent les champs français ;
+// les listes d'objets (items) sont fusionnées élément par élément, pour garder clés et liens.
+export function tr<T extends { en?: unknown }>(data: T, lang: Lang): Omit<T, 'en'> {
+  const { en, ...fr } = data;
+  if (lang === 'fr' || !en) return fr;
+  const out: Record<string, unknown> = { ...fr };
+  for (const [k, v] of Object.entries(en as Record<string, unknown>)) {
+    const base = (fr as Record<string, unknown>)[k];
+    out[k] = Array.isArray(v) && Array.isArray(base) && typeof base[0] === 'object'
+      ? base.map((b, i) => ({ ...b, ...(v[i] ?? {}) }))
+      : v;
+  }
+  return out as Omit<T, 'en'>;
 }

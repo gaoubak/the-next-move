@@ -1,7 +1,7 @@
 ---
 // 3. 01 — Trois façons d'avancer : les 3 domaines, avec un exemple concret pour chacun.
 import { HOME } from '../../i18n/home';
-import type { Lang } from '../../i18n/ui';
+import { localize, type Lang } from '../../i18n/ui';
 
 interface Props { lang: Lang }
 const t = HOME[Astro.props.lang].domains;
@@ -22,7 +22,7 @@ const t = HOME[Astro.props.lang].domains;
             <p>{d.text}</p>
             <p class="example">{d.example}</p>
           </div>
-          <a class="arrow" href={d.href} aria-label={d.link}>→</a>
+          <a class="arrow" href={localize(d.href, Astro.props.lang)} aria-label={d.link}>→</a>
         </article>
       ))}
     </div>
@@ -50,6 +50,8 @@ const t = HOME[Astro.props.lang].domains;
     .domain { grid-template-columns: 52px minmax(0, 1fr); gap: 16px; padding-block: 28px; }
     .num { font-size: 44px; }
     h3 { font-size: 28px; }
-    .arrow { position: static; width: auto; height: auto; border: 0; font-size: 0; }
+    /* La flèche reste visible sous le texte : elle signale que la ligne mène quelque part */
+    .arrow { grid-column: 2; justify-self: start; width: auto; height: auto; margin-top: -4px; border: 0; font-size: 22px; line-height: 1; color: var(--taupe-text); }
+    .domain:hover .arrow { background: none; color: var(--anthra); }
   }
 </style>

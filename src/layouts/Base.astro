@@ -9,6 +9,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE, SOCIAL } from '../config';
 import { UI, langOf, alternates } from '../i18n/ui';
+import { HOME } from '../i18n/home';
 
 interface Props {
   title?: string;
@@ -17,8 +18,8 @@ interface Props {
   bare?: boolean; // sans en-tête ni pied de page (ex. plaquette imprimable)
 }
 
-const { title = SITE.title, description = SITE.description, noindex = false, bare = false } = Astro.props;
 const lang = langOf(Astro.url.pathname);
+const { title = HOME[lang].meta.title, description = HOME[lang].meta.description, noindex = false, bare = false } = Astro.props;
 const alt = alternates(Astro.url.pathname);
 // hreflang : uniquement pour les pages qui existent dans les deux langues
 const hreflang = alt.en
@@ -43,13 +44,15 @@ const jsonLd = {
       email: SITE.email,
       image: ogImage.href,
       founder: { '@id': `${SITE.url}/#person` },
-      knowsAbout: ['Évolution professionnelle', 'Reconversion', 'Méthodes de travail', 'Intelligence artificielle générative'],
+      knowsAbout: lang === 'en'
+        ? ['Career development', 'Career change', 'Ways of working', 'Generative artificial intelligence']
+        : ['Évolution professionnelle', 'Reconversion', 'Méthodes de travail', 'Intelligence artificielle générative'],
     },
     {
       '@type': 'Person',
       '@id': `${SITE.url}/#person`,
       name: SITE.owner,
-      jobTitle: 'Consultante, coach et formatrice',
+      jobTitle: lang === 'en' ? 'Consultant, coach and trainer' : 'Consultante, coach et formatrice',
       worksFor: { '@id': `${SITE.url}/#service` },
       ...(SOCIAL.length ? { sameAs: SOCIAL.map((s) => s.url) } : {}),
     },

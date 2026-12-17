@@ -4,12 +4,12 @@
 import Symbol from '../assets/logo/the-next-move-symbole.svg';
 import { SITE } from '../config';
 import { getArticles } from '../lib/content';
-import { UI, langOf, alternates } from '../i18n/ui';
+import { UI, langOf, alternates, localize } from '../i18n/ui';
 
 const lang = langOf(Astro.url.pathname);
 const t = UI[lang];
 const alt = alternates(Astro.url.pathname);
-// Une page pas encore traduite renvoie vers l'accueil anglais.
+// Une page non traduite (ex. Ressources) renvoie vers l'accueil anglais.
 const langLinks = [
   { code: 'fr', label: 'FR', href: alt.fr, name: 'Français' },
   { code: 'en', label: 'EN', href: alt.en ?? '/en/', name: 'English' },
@@ -41,7 +41,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
           <a href={l.href} hreflang={l.code} lang={l.code} aria-label={l.name} aria-current={l.code === lang ? 'true' : undefined}>{l.label}</a>
         ))}
       </div>
-      <a class="btn btn-dark cta" href="/contact#demande" aria-current={isCurrent('/contact') ? 'page' : undefined}>
+      <a class="btn btn-dark cta" href={localize('/contact#demande', lang)} aria-current={isCurrent(localize('/contact', lang)) ? 'page' : undefined}>
         <span class="long">{t.contact}</span><span class="short">{t.contactShort}</span>
       </a>
       <button class="burger" type="button" aria-label={t.menuOpen} aria-expanded="false" aria-controls="menu" data-open={t.menuOpen} data-close={t.menuClose}>

@@ -2,11 +2,19 @@
 // Questions fréquentes : chaque question est un feuillet plein qui se déplie. Image facultative à gauche.
 import { getCollection } from 'astro:content';
 import Photo from './Photo.astro';
+import { langOf, localize, tr } from '../i18n/ui';
 
 interface Props { page?: 'accompagnements' | 'formations'; eyebrow?: string; photo?: string; alt?: string; caption?: string }
 const { page = 'accompagnements', eyebrow, photo, alt = '', caption } = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const t = {
+  fr: { title: 'Questions fréquentes', before: 'Une autre question ? ', link: 'Écrivez-moi', after: ' ou réservez l’appel découverte.' },
+  en: { title: 'Frequently asked questions', before: 'Another question? ', link: 'Write to me', after: ' or book the discovery call.' },
+}[lang];
 
-const faq = (await getCollection('faq', ({ data }) => data.pages.includes(page))).sort((a, b) => a.data.order - b.data.order);
+const faq = (await getCollection('faq', ({ data }) => data.pages.includes(page)))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((e) => ({ data: tr(e.data, lang) }));
 
 // Les réponses acceptent des liens au format [texte](/adresse).
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -28,8 +36,8 @@ const jsonLd = {
   <div class="wrap faq-grid">
     <div class="side reveal">
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-      <h2>Questions fréquentes</h2>
-      <p>Une autre question ? <a href="/contact#demande">Écrivez-moi</a> ou réservez l’appel découverte.</p>
+      <h2>{t.title}</h2>
+      <p>{t.before}<a href={localize('/contact#demande', lang)}>{t.link}</a>{t.after}</p>
       {photo && (
         <figure>
           <Photo name={photo} alt={alt} sizes="(max-width: 1020px) 90vw, 420px" />

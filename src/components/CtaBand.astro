@@ -1,16 +1,31 @@
 ---
 // Appel à l'action en bas des pages (nouvelle DA) : fond sauge, ligne de trajectoire, un seul bouton.
+import { UI, langOf, localize } from '../i18n/ui';
+
 interface Props {
   eyebrow?: string;
   title?: string;
   text?: string;
   href?: string;
 }
+const lang = langOf(Astro.url.pathname);
+const DEFAULTS = {
+  fr: {
+    eyebrow: 'Prochaine étape',
+    title: 'Parlons de la suite.',
+    text: 'Un premier appel découverte de 15 minutes, gratuit et sans engagement, pour comprendre votre besoin et choisir le bon format.',
+  },
+  en: {
+    eyebrow: 'Next step',
+    title: 'Let’s talk about what’s next.',
+    text: 'A first 15-minute discovery call, free and with no commitment, to understand your needs and choose the right format.',
+  },
+}[lang];
 const {
-  eyebrow = 'Prochaine étape',
-  title = 'Parlons de la suite.',
-  text = 'Un premier appel découverte de 15 minutes, gratuit et sans engagement, pour comprendre votre besoin et choisir le bon format.',
-  href = '/contact#demande',
+  eyebrow = DEFAULTS.eyebrow,
+  title = DEFAULTS.title,
+  text = DEFAULTS.text,
+  href = localize('/contact#demande', lang),
 } = Astro.props;
 ---
 <section class="cta">
@@ -24,7 +39,7 @@ const {
     </div>
     <div>
       <p>{text}</p>
-      <a class="btn btn-dark" href={href}>Demander un appel découverte</a>
+      <a class="btn btn-dark" href={href}>{UI[lang].call}</a>
     </div>
   </div>
 </section>

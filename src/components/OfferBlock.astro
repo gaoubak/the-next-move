@@ -4,6 +4,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Photo from './Photo.astro';
 import { contactHref, slug, type ProfileKey } from '../lib/contact';
+import { langOf, tr } from '../i18n/ui';
 
 interface Props {
   offer: CollectionEntry<'offers'>;
@@ -11,7 +12,15 @@ interface Props {
   tone?: boolean; // fond alterné
 }
 const { offer, index, tone = false } = Astro.props;
-const { id, data } = offer;
+const lang = langOf(Astro.url.pathname);
+const { id } = offer;
+const data = tr(offer.data, lang);
+// Le lien vers le formulaire garde l'identifiant français de l'accompagnement (même lien dans les deux langues).
+const frTitles = offer.data.items.map((it) => it.title);
+const t = {
+  fr: { price: 'Tarif sur devis, établi après l’appel découverte.', benefit: 'Ce que vous y gagnez :', contact: 'Prendre contact', for: 'pour' },
+  en: { price: 'Priced on quotation, after the discovery call.', benefit: 'What you gain:', contact: 'Get in touch', for: 'about' },
+}[lang];
 ---
 <section class:list={['offer', { tone }]} id={id}>
   <div class="wrap grid">
@@ -19,17 +28,17 @@ const { id, data } = offer;
       <p class="eyebrow">{String(index + 1).padStart(2, '0')} — {data.tag}</p>
       <h2>{data.title}</h2>
       <p class="short">{data.short}</p>
-      <p class="price">Tarif sur devis, établi après l’appel découverte.</p>
+      <p class="price">{t.price}</p>
       {data.photo && <Photo name={data.photo} alt={data.alt} class="pic" sizes="(max-width: 1020px) 90vw, 400px" box={1.2} />}
     </div>
     <div class="items" data-stagger>
-      {data.items.map((item) => (
+      {data.items.map((item, i) => (
         <article class="item">
           <h3>{item.title}</h3>
           <p>{item.need}</p>
-          <p class="benefit"><b>Ce que vous y gagnez :</b> {item.benefit.charAt(0).toLowerCase() + item.benefit.slice(1)}</p>
+          <p class="benefit"><b>{t.benefit}</b> {item.benefit.charAt(0).toLowerCase() + item.benefit.slice(1)}</p>
           <div class="acts">
-            <a class="btn btn-ghost" href={contactHref(id as ProfileKey, item.request, slug(item.title))}>Prendre contact</a>
+            <a class="btn btn-ghost" href={contactHref(id as ProfileKey, item.request, slug(frTitles[i]), lang)}>{t.contact}<span class="sr-only"> {t.for} {item.title}</span></a>
             {item.link && <a class="link-arrow" href={item.link.href}>{item.link.label}</a>}
           </div>
         </article>

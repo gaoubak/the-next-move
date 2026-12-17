@@ -3,7 +3,7 @@
 // Chaque lien a une zone cliquable d'au moins 44 px de haut.
 import { SITE, SOCIAL } from '../config';
 import { getArticles } from '../lib/content';
-import { UI, langOf } from '../i18n/ui';
+import { UI, langOf, localize } from '../i18n/ui';
 import credits from '../assets/found/credits.json';
 
 const lang = langOf(Astro.url.pathname);
@@ -27,7 +27,7 @@ const list = credits as { title: string; creator?: string; page: string; license
         {links.map((l) => <a href={l.href}>{l.label}</a>)}
       </nav>
       <div class="col">
-        <a href="/contact#demande">{t.call}</a>
+        <a href={localize('/contact#demande', lang)}>{t.call}</a>
         <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
       </div>
       <div class="col">
@@ -36,13 +36,13 @@ const list = credits as { title: string; creator?: string; page: string; license
     </div>
     <div class="bottom">
       <span>© {year} {SITE.name} · {SITE.owner} · {t.madeBy}</span>
-      <span class="legal"><a href="/mentions-legales">{t.legal}</a><a href="/confidentialite">{t.privacy}</a></span>
+      <span class="legal"><a href={localize('/mentions-legales', lang)}>{t.legal}</a><a href={localize('/confidentialite', lang)}>{t.privacy}</a></span>
     </div>
     {list.length > 0 && (
-      <p class="credits">Images :{' '}
+      <p class="credits">{t.images}{lang === 'fr' ? ' :' : ':'}{' '}
         {list.map((c, i) => (
           <>
-            <a href={c.page}>« {c.title.replace(/[ .]+$/, '')} »</a>{c.creator ? `, ${c.creator}` : ''}, <a href={c.licenseUrl}>{c.license === 'public domain' ? 'domaine public' : c.license}</a>{i < list.length - 1 ? ' ; ' : '.'}
+            <a href={c.page}>{lang === 'fr' ? `« ${c.title.replace(/[ .]+$/, '')} »` : `“${c.title.replace(/[ .]+$/, '')}”`}</a>{c.creator ? `, ${c.creator}` : ''}, <a href={c.licenseUrl}>{c.license === 'public domain' ? t.publicDomain : c.license}</a>{i < list.length - 1 ? (lang === 'fr' ? ' ; ' : '; ') : '.'}
           </>
         ))}
       </p>

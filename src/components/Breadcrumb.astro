@@ -1,11 +1,13 @@
 ---
 import { SITE } from '../config';
+import { UI, langOf, localize } from '../i18n/ui';
 
 interface Props {
   items: { label: string; href?: string }[]; // sans « Accueil », ajouté automatiquement
 }
 
-const trail = [{ label: 'Accueil', href: '/' }, ...Astro.props.items];
+const lang = langOf(Astro.url.pathname);
+const trail = [{ label: UI[lang].homeCrumb, href: localize('/', lang) }, ...Astro.props.items];
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -17,7 +19,7 @@ const jsonLd = {
   })),
 };
 ---
-<nav class="breadcrumb" aria-label="Fil d’Ariane">
+<nav class="breadcrumb" aria-label={UI[lang].breadcrumb}>
   <ol>
     {trail.map((t, i) => (
       <li>

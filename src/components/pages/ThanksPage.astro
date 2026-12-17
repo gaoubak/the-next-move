@@ -1,0 +1,31 @@
+---
+// Page affichée après l'envoi du formulaire quand JavaScript est désactivé (/merci et /en/thank-you).
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../config';
+import { UI, localize, type Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  fr: { title: `Merci — ${SITE.name}`, description: 'Votre demande a bien été envoyée.', heading: 'Merci pour votre message !', text: 'Je reviendrai vers vous par e-mail afin de convenir ensemble d’un créneau.' },
+  en: { title: `Thank you — ${SITE.name}`, description: 'Your request has been sent.', heading: 'Thank you for your message!', text: 'I’ll get back to you by email so we can agree on a time.' },
+}[lang];
+---
+<Base title={t.title} description={t.description} noindex>
+  <section class="thanks">
+    <div class="wrap">
+      <div class="card">
+        <h1>{t.heading}</h1>
+        <p>{t.text}</p>
+        <a class="btn btn-primary" href={localize('/', lang)}>{UI[lang].backHome}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .thanks { padding: 120px 0 160px; }
+  .card { background: var(--paper); padding: clamp(32px, 6vw, 80px); max-width: 760px; }
+  h1 { font-size: var(--t-1); font-weight: 300; letter-spacing: -.03em; line-height: 1.05; margin-bottom: 20px; }
+  p { font-size: var(--t-3); line-height: 1.45; max-width: 36ch; margin-bottom: 32px; }
+</style>

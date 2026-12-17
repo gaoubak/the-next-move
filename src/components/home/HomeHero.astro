@@ -3,7 +3,7 @@
 // Affiché immédiatement (aucun fondu). Sur mobile, le texte passe avant la photo.
 import Photo from '../Photo.astro';
 import { HOME } from '../../i18n/home';
-import { UI, type Lang } from '../../i18n/ui';
+import { UI, localize, type Lang } from '../../i18n/ui';
 import { SITE } from '../../config';
 
 interface Props { lang: Lang }
@@ -21,8 +21,8 @@ const t = HOME[lang].hero;
       <h1 set:html={t.title} />
       <p class="lead">{t.lead}</p>
       <div class="btns">
-        <a class="btn btn-primary" href="/contact#demande">{UI[lang].call}</a>
-        <a class="btn btn-ghost" href="/accompagnements">{t.services} <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href={localize('/contact#demande', lang)}>{UI[lang].call}</a>
+        <a class="btn btn-ghost" href={localize('/accompagnements', lang)}>{t.services} <span aria-hidden="true">→</span></a>
       </div>
       <p class="meta">{t.meta}</p>
     </div>
@@ -40,6 +40,8 @@ const t = HOME[lang].hero;
   .content { display: flex; flex-direction: column; gap: 32px; padding-bottom: 8px; }
   .content > * { margin: 0; }
   h1 { font-size: var(--t-h1); line-height: .98; }
+  /* La partie en italique (« ici. », « starts here. ») reste sur une seule ligne */
+  h1 :global(em) { white-space: nowrap; }
   .lead { max-width: 600px; font-size: var(--t-3); color: var(--body); }
   .meta { font-size: var(--t-5); color: var(--muted); }
   figure { position: relative; margin: 0; }

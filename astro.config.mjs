@@ -13,8 +13,9 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !['/plaquette', '/mentions-legales', '/confidentialite', '/merci'].some((p) => page.includes(p)),
-      // Ajoute les liens hreflang entre / et /en/ dans le sitemap
+      filter: (page) => !['/plaquette', '/mentions-legales', '/confidentialite', '/merci', '/legal-notice', '/privacy', '/thank-you', '/404'].some((p) => page.includes(p)),
+      // Ajoute les liens hreflang entre / et /en/ dans le sitemap (pages de même adresse ;
+      // les pages aux adresses traduites sont reliées par les balises hreflang de Base.astro)
       i18n: { defaultLocale: 'fr', locales: { fr: 'fr-BE', en: 'en' } },
     }),
   ],

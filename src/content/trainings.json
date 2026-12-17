@@ -27,7 +27,34 @@
       "Identifier les situations dans lesquelles l’IA peut vous être utile.",
       "Formuler des instructions efficaces et réutilisables.",
       "Évaluer les réponses obtenues et les utiliser avec discernement."
-    ]
+    ],
+    "en": {
+      "title": "AI Essentials",
+      "tagline": "Understand generative AI and build the right habits from the start.",
+      "audience": "Beginners, individuals and professionals who want to discover artificial intelligence.",
+      "prerequisites": "None.",
+      "description": [
+        "This course explains how generative AI works, what it can and cannot do, and how to use AI assistants in a relevant, independent and responsible way.",
+        "The goal is not just to discover a tool, but to gain a method for getting useful answers, improving them and judging how reliable they are."
+      ],
+      "program": [
+        "Understand how generative AI works overall and its main limits.",
+        "Discover the main families of tools and what they are used for.",
+        "Learn to write a structured request: context, goal, instructions and expected format.",
+        "Improve a result through successive exchanges with the AI.",
+        "Identify the risks linked to errors, sensitive data and confidentiality."
+      ],
+      "applications": [
+        "Write or rephrase a professional email.",
+        "Summarise and explain a complex document.",
+        "Prepare an outline, structure ideas or kick off a project."
+      ],
+      "skills": [
+        "Identify the situations where AI can be useful to you.",
+        "Write effective, reusable instructions.",
+        "Assess the answers you get and use them with good judgement."
+      ]
+    }
   },
   {
     "id": "ia-au-travail",
@@ -60,7 +87,37 @@
       "Identifier les usages IA les plus pertinents pour votre activité.",
       "Intégrer l’IA dans plusieurs tâches récurrentes.",
       "Construire une méthode de travail plus efficace sans perdre la maîtrise des résultats."
-    ]
+    ],
+    "en": {
+      "title": "AI at Work",
+      "tagline": "Bring artificial intelligence into your professional activities to work more efficiently.",
+      "audience": "Professionals and freelancers who have already tried generative AI tools and want to use them more regularly.",
+      "prerequisites": "Having already used at least one AI assistant.",
+      "description": [
+        "This course focuses on applying AI to real work situations.",
+        "The goal is to move beyond occasional use and build AI assistants into your working methods, improve the quality of your output and save time on low-value tasks.",
+        "Exercises are based on professional cases, so each participant can identify uses that transfer directly to their role."
+      ],
+      "program": [
+        "Identify the professional tasks that can benefit from AI.",
+        "Choose the right tool and approach for each need.",
+        "Build reusable instructions suited to your job.",
+        "Use AI to write, analyse, summarise and organise information.",
+        "Prepare meetings, minutes, presentations and professional documents.",
+        "Build in verification steps and respect confidentiality rules."
+      ],
+      "applications": [
+        "Turn meeting notes into minutes and an action plan.",
+        "Summarise several documents into a structured memo.",
+        "Prepare a presentation or organise a project.",
+        "Design a library of reusable prompts."
+      ],
+      "skills": [
+        "Identify the most relevant AI uses for your work.",
+        "Bring AI into several recurring tasks.",
+        "Build a more efficient way of working without losing control of the results."
+      ]
+    }
   },
   {
     "id": "ia-professionnelle",
@@ -94,6 +151,37 @@
       "Combiner différentes fonctionnalités ou catégories d’outils.",
       "Concevoir et tester un processus simple d’assistance ou d’automatisation.",
       "Évaluer les résultats, les risques et les limites de son utilisation."
-    ]
+    ],
+    "en": {
+      "title": "Advanced AI",
+      "tagline": "Structure advanced uses of AI and design smarter work processes.",
+      "audience": "Professionals who use AI regularly and want to deepen their practice.",
+      "prerequisites": "Regular use of generative AI and a good grasp of the basic features.",
+      "description": [
+        "This course is for people who want to go beyond everyday conversational use of AI and apply it to more complex work: project management, document processing, in-depth research and task automation.",
+        "The approach combines method, hands-on use of tools and practice on professional situations."
+      ],
+      "program": [
+        "Organise your projects, your documents and the context you give AI assistants.",
+        "Use advanced techniques to structure requests and outputs.",
+        "Analyse files and work with data with the help of AI.",
+        "Carry out in-depth, documented and verifiable research.",
+        "Discover the principles of workflows, AI agents and automation.",
+        "Design a simple process combining several steps or tools.",
+        "Identify the technical limits, the risks and the checks required."
+      ],
+      "applications": [
+        "Analyse a set of documents and produce a summary for decision-making.",
+        "Build an AI workspace dedicated to a project.",
+        "Structure a monitoring or reporting process.",
+        "Design a first workflow to cut down a repetitive task."
+      ],
+      "skills": [
+        "Structure AI uses suited to complex professional needs.",
+        "Combine different features or categories of tools.",
+        "Design and test a simple assistance or automation process.",
+        "Assess the results, risks and limits of your use."
+      ]
+    }
   }
 ]

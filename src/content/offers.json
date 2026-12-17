@@ -11,7 +11,18 @@
       {"title": "Orientation & choix d’études", "need": "Explorer les options et clarifier une direction.", "benefit": "Des pistes concrètes et des critères pour choisir.", "request": "orientation"},
       {"title": "Projet professionnel", "need": "Identifier vos compétences et construire les prochaines étapes.", "benefit": "Un projet formulé clairement et un plan pour avancer.", "request": "orientation"},
       {"title": "CV, LinkedIn & entretiens", "need": "Mieux valoriser votre profil et préparer vos candidatures.", "benefit": "Un profil qui vous ressemble et plus d’assurance en entretien.", "request": "orientation"}
-    ]
+    ],
+    "en": {
+      "tag": "Students, recent graduates",
+      "title": "Students & early careers",
+      "short": "Find your direction and prepare to step into working life.",
+      "alt": "Illustration of a path climbing from “Where I am” to “My next move”",
+      "items": [
+        {"title": "Study & career choices", "need": "Explore your options and clarify a direction.", "benefit": "Concrete leads and clear criteria to choose."},
+        {"title": "Career plan", "need": "Identify your skills and build the next steps.", "benefit": "A clearly stated plan and a way forward."},
+        {"title": "CV, LinkedIn & interviews", "need": "Showcase your profile and prepare your applications.", "benefit": "A profile that feels like you and more confidence in interviews."}
+      ]
+    }
   },
   {
     "id": "professionnels",
@@ -25,7 +36,18 @@
       {"title": "Évolution & reconversion", "need": "Prendre du recul, identifier des opportunités et préparer une transition.", "benefit": "Des options réalistes et une feuille de route pour la suite.", "request": "orientation"},
       {"title": "Organisation & efficacité", "need": "Revoir vos priorités et mettre en place des méthodes adaptées.", "benefit": "Une organisation plus claire, que vous gardez au quotidien.", "request": "organisation"},
       {"title": "IA au quotidien", "need": "Intégrer des outils utiles dans vos tâches personnelles et professionnelles.", "benefit": "Des usages de l’IA qui vous font vraiment gagner du temps.", "request": "ia", "link": {"href": "/formations#ia-essentiels", "label": "Voir la formation IA Essentiels"}}
-    ]
+    ],
+    "en": {
+      "tag": "Employees, freelancers, people changing careers",
+      "title": "Professionals & freelancers",
+      "short": "Grow your career, your organisation or your tools.",
+      "alt": "Light stone desk with a notebook, planner, clock and computer",
+      "items": [
+        {"title": "Career growth & change", "need": "Step back, spot opportunities and prepare a transition.", "benefit": "Realistic options and a roadmap for what comes next."},
+        {"title": "Organisation & efficiency", "need": "Rethink your priorities and set up methods that suit you.", "benefit": "A clearer organisation that you keep day to day."},
+        {"title": "AI in everyday work", "need": "Bring useful tools into your personal and professional tasks.", "benefit": "Ways of using AI that genuinely save you time.", "link": {"href": "/en/ai-training#ia-essentiels", "label": "See the AI Essentials course"}}
+      ]
+    }
   },
   {
     "id": "entreprises",
@@ -39,6 +61,17 @@
       {"title": "Formations IA", "need": "Sensibiliser les équipes et développer les usages professionnels de l’IA.", "benefit": "Des équipes qui utilisent l’IA avec méthode et discernement.", "request": "ia", "link": {"href": "/formations", "label": "Voir les formations IA"}},
       {"title": "Productivité & nouvelles méthodes", "need": "Améliorer l’organisation et les pratiques de travail.", "benefit": "Des façons de travailler plus fluides, adoptées par l’équipe.", "request": "organisation"},
       {"title": "Ateliers sur mesure", "need": "Répondre à une problématique concrète avec vos équipes.", "benefit": "Une réponse construite avec les personnes concernées.", "request": "autre"}
-    ]
+    ],
+    "en": {
+      "tag": "Leadership, HR, managers, business teams",
+      "title": "Organisations & teams",
+      "short": "Evolve team practices and put AI to work, concretely.",
+      "alt": "A person seen from behind, facing a screen showing the steps Clarity, AI tools, Action plan",
+      "items": [
+        {"title": "AI training", "need": "Raise team awareness and develop professional uses of AI.", "benefit": "Teams that use AI with method and good judgement.", "link": {"href": "/en/ai-training", "label": "See AI training"}},
+        {"title": "Productivity & new methods", "need": "Improve organisation and working practices.", "benefit": "Smoother ways of working, adopted by the team."},
+        {"title": "Tailored workshops", "need": "Tackle a concrete challenge with your teams.", "benefit": "A solution built with the people involved."}
+      ]
+    }
   }
 ]

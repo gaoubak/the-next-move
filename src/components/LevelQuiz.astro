@@ -3,36 +3,58 @@
 // 0–2 → IA Essentiels · 3–4 → IA au travail · 5–6 → IA professionnelle
 import { getTrainings } from '../lib/content';
 import { contactHref } from '../lib/contact';
+import { langOf, tr } from '../i18n/ui';
 
-const trainings = await getTrainings();
-const questions = [
-  {
-    q: 'Utilisez-vous déjà un outil d’IA générative ?',
-    a: ['Jamais ou presque', 'De temps en temps', 'Régulièrement'],
+const lang = langOf(Astro.url.pathname);
+const t = {
+  fr: {
+    eyebrow: '02 — Votre niveau',
+    title: 'Quel niveau pour moi ?',
+    intro: 'Trois questions, trente secondes. La réponse indique la formation par laquelle commencer.',
+    noscript: 'Le niveau 1 convient aux débutants, le niveau 2 aux usages réguliers, le niveau 3 à l’automatisation.',
+    start: 'Votre point de départ',
+    see: 'Voir la formation',
+    ask: 'Échanger sur cette formation',
+    pre: 'Prérequis : ',
+    questions: [
+      { q: 'Utilisez-vous déjà un outil d’IA générative ?', a: ['Jamais ou presque', 'De temps en temps', 'Régulièrement'] },
+      { q: 'Dans le travail, l’IA sert aujourd’hui à…', a: ['Rien pour l’instant', 'Rédiger ou résumer ponctuellement', 'Plusieurs tâches au quotidien'] },
+      { q: 'L’objectif principal ?', a: ['Comprendre les bases', 'Gagner du temps sur des tâches concrètes', 'Structurer, automatiser, intégrer aux processus'] },
+    ],
   },
-  {
-    q: 'Dans le travail, l’IA sert aujourd’hui à…',
-    a: ['Rien pour l’instant', 'Rédiger ou résumer ponctuellement', 'Plusieurs tâches au quotidien'],
+  en: {
+    eyebrow: '02 — Your level',
+    title: 'Which level is right for me?',
+    intro: 'Three questions, thirty seconds. The answer shows which course to start with.',
+    noscript: 'Level 1 suits beginners, level 2 regular users, level 3 automation.',
+    start: 'Your starting point',
+    see: 'See the course',
+    ask: 'Talk about this course',
+    pre: 'Prerequisites: ',
+    questions: [
+      { q: 'Do you already use a generative AI tool?', a: ['Never or almost never', 'From time to time', 'Regularly'] },
+      { q: 'At work, AI is currently used for…', a: ['Nothing yet', 'Occasional writing or summarising', 'Several tasks every day'] },
+      { q: 'Your main goal?', a: ['Understand the basics', 'Save time on concrete tasks', 'Structure, automate, build into processes'] },
+    ],
   },
-  {
-    q: 'L’objectif principal ?',
-    a: ['Comprendre les bases', 'Gagner du temps sur des tâches concrètes', 'Structurer, automatiser, intégrer aux processus'],
-  },
-];
+}[lang];
+
+const trainings = (await getTrainings()).map((e) => ({ id: e.id, data: tr(e.data, lang) }));
+const questions = t.questions;
 const results = trainings.map(({ id, data }) => ({
   id,
   title: data.title,
   summary: data.tagline,
-  meta: `Prérequis : ${data.prerequisites.charAt(0).toLowerCase()}${data.prerequisites.slice(1)}`,
-  mail: contactHref(undefined, 'ia', id),
+  meta: `${t.pre}${data.prerequisites.charAt(0).toLowerCase()}${data.prerequisites.slice(1)}`,
+  mail: contactHref(undefined, 'ia', id, lang),
 }));
 ---
 <section class="quiz-section on-olive on-dark" id="quiz">
   <div class="wrap grid">
     <div class="intro reveal">
-      <p class="eyebrow">02 — Votre niveau</p>
-      <h2>Quel niveau pour moi ?</h2>
-      <p>Trois questions, trente secondes. La réponse indique la formation par laquelle commencer.</p>
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2>{t.title}</h2>
+      <p>{t.intro}</p>
     </div>
 
     <form class="quiz reveal" data-results={JSON.stringify(results)}>
@@ -49,15 +71,15 @@ const results = trainings.map(({ id, data }) => ({
           </div>
         </fieldset>
       ))}
-      <noscript><p>Le niveau 1 convient aux débutants, le niveau 2 aux usages réguliers, le niveau 3 à l’automatisation.</p></noscript>
+      <noscript><p>{t.noscript}</p></noscript>
       <div class="result" aria-live="polite" hidden>
-        <p class="label">Votre point de départ</p>
+        <p class="label">{t.start}</p>
         <h3></h3>
         <p class="summary"></p>
         <p class="meta"></p>
         <div class="btns">
-          <a class="btn btn-primary see" href="#">Voir la formation</a>
-          <a class="btn btn-ghost ask" href="#">Échanger sur cette formation</a>
+          <a class="btn btn-primary see" href="#">{t.see}<span class="sr-only title"></span></a>
+          <a class="btn btn-ghost ask" href="#">{t.ask}<span class="sr-only title"></span></a>
         </div>
       </div>
     </form>
@@ -124,6 +146,9 @@ const results = trainings.map(({ id, data }) => ({
       box.querySelector('.meta')!.textContent = r.meta;
       box.querySelector<HTMLAnchorElement>('.see')!.href = `#${r.id}`;
       box.querySelector<HTMLAnchorElement>('.ask')!.href = r.mail;
+      // Nom complet des liens pour les lecteurs d'écran (« Voir la formation : IA au travail »)
+      const sep = document.documentElement.lang === 'fr' ? ' : ' : ': ';
+      box.querySelectorAll('.title').forEach((s) => (s.textContent = `${sep}${r.title}`));
       const wasHidden = box.hidden;
       box.hidden = false;
       if (wasHidden) box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });

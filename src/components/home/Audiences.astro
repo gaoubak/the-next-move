@@ -1,7 +1,7 @@
 ---
 // 5. 02 — Pour qui : 3 cartes avec les signatures Start strong / Move forward / Work smarter.
 import { HOME } from '../../i18n/home';
-import type { Lang } from '../../i18n/ui';
+import { localize, type Lang } from '../../i18n/ui';
 
 interface Props { lang: Lang }
 const t = HOME[Astro.props.lang].audiences;
@@ -20,7 +20,7 @@ const tones = ['', 'olive', 'taupe'];
           <h3>{a.title}</h3>
           <p class="text">{a.text}</p>
           <ul>{a.list.map((li) => <li>{li}</li>)}</ul>
-          <a class="link-arrow" href={a.href}>{a.link}</a>
+          <a class="link-arrow" href={localize(a.href, Astro.props.lang)}>{a.link}<span class="sr-only"> {Astro.props.lang === 'en' ? 'for' : 'pour'} {a.title}</span></a>
         </article>
       ))}
     </div>

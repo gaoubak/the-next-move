@@ -6,7 +6,11 @@
     "answer": "Les deux, selon le format : individuel, petit groupe ou équipe.",
     "pages": [
       "accompagnements"
-    ]
+    ],
+    "en": {
+      "question": "Online or in person?",
+      "answer": "Both, depending on the format: one-to-one, small group or team."
+    }
   },
   {
     "id": "par-ou-commencer",
@@ -15,7 +19,11 @@
     "answer": "Par l’appel découverte : 15 minutes, gratuit et sans engagement, pour comprendre votre besoin et vous orienter vers le format adapté.",
     "pages": [
       "accompagnements"
-    ]
+    ],
+    "en": {
+      "question": "Where do I start if I don’t know which format to choose?",
+      "answer": "With the discovery call: 15 minutes, free and with no commitment, to understand your needs and point you to the right format."
+    }
   },
   {
     "id": "tarifs",
@@ -24,7 +32,11 @@
     "answer": "Chaque accompagnement est sur devis. Le nombre de séances dépend de votre situation et de vos objectifs : nous le définissons ensemble lors de l’appel découverte.",
     "pages": [
       "accompagnements"
-    ]
+    ],
+    "en": {
+      "question": "How much does it cost and how many sessions are needed?",
+      "answer": "Each engagement is priced on quotation. The number of sessions depends on your situation and your goals: we define it together during the discovery call."
+    }
   },
   {
     "id": "entreprises",
@@ -33,7 +45,11 @@
     "answer": "Un premier échange permet de comprendre vos besoins et le niveau des participants. Je vous propose ensuite un programme adapté à vos métiers et à vos cas d’usage.",
     "pages": [
       "accompagnements"
-    ]
+    ],
+    "en": {
+      "question": "How does in-company training work?",
+      "answer": "A first conversation helps me understand your needs and the participants’ level. I then propose a programme tailored to your roles and your use cases."
+    }
   },
   {
     "id": "niveau-ia",
@@ -43,7 +59,11 @@
     "pages": [
       "accompagnements",
       "formations"
-    ]
+    ],
+    "en": {
+      "question": "Do I need to know about AI already?",
+      "answer": "No. [AI Essentials](/en/ai-training#ia-essentiels) is designed for beginners, without jargon. [AI at Work](/en/ai-training#ia-au-travail) and [Advanced AI](/en/ai-training#ia-professionnelle) then let you go further."
+    }
   },
   {
     "id": "formation-entreprise",
@@ -52,6 +72,10 @@
     "answer": "Les formations peuvent être adaptées à votre équipe : programme sur mesure, dans vos locaux ou à distance. Elles sont proposées sur devis, après un premier échange.",
     "pages": [
       "formations"
-    ]
+    ],
+    "en": {
+      "question": "What about my organisation?",
+      "answer": "The courses can be adapted to your team: a tailored programme, on your premises or online. They are priced on quotation, after a first conversation."
+    }
   }
 ]

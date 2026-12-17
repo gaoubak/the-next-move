@@ -3,3 +3,6 @@
 /tarifs/           /accompagnements                301
 /entreprises       /accompagnements#entreprises    301
 /entreprises/      /accompagnements#entreprises    301
+
+# Page introuvable en anglais pour les adresses /en/…
+/en/*             /en/404             404

@@ -1,0 +1,29 @@
+---
+// Page introuvable (/404 et /en/404, voir public/_redirects).
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../config';
+import { UI, localize, type Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  fr: { title: `Page introuvable — ${SITE.name}`, eyebrow: 'Erreur 404', heading: 'Cette page n’existe pas (ou plus).', text: 'Pas d’inquiétude, la suite est par ici.' },
+  en: { title: `Page not found — ${SITE.name}`, eyebrow: 'Error 404', heading: 'This page doesn’t exist (or no longer does).', text: 'Don’t worry, the way forward is right here.' },
+}[lang];
+---
+<Base title={t.title} noindex>
+  <section class="simple">
+    <div class="wrap">
+      <span class="eyebrow">{t.eyebrow}</span>
+      <h1>{t.heading}</h1>
+      <p>{t.text}</p>
+      <a class="btn btn-primary" href={localize('/', lang)}>{UI[lang].backHome}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .simple { padding: 120px 0 140px; text-align: center; }
+  h1 { font-size: clamp(36px, 5vw, 56px); font-weight: 300; margin-bottom: 20px; }
+  p { color: var(--muted); margin-bottom: 36px; }
+</style>
